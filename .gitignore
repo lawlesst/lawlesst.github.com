@@ -4,4 +4,6 @@ cache/*
 output/*
 .DS_Store
 venv/*
+.venv/*
 build/*
+scratch/*
