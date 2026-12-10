@@ -30,9 +30,9 @@ class HTMLFilter(HTMLParser):
 
 def read_post(path):
     with open(path) as inf:
-        title = next(inf).split(":")[1].strip()
-        date = next(inf).split(":")[1].strip()
-        slug = next(inf).split(":")[1].strip()
+        title = next(inf).split(":", 1)[1].strip()
+        date = next(inf).split(":", 1)[1].strip()
+        slug = next(inf).split(":", 1)[1].strip()
         text = inf.read()
         # Use custom --include= command for embedding python.
         for line in text.split("\n"):
@@ -45,7 +45,7 @@ def read_post(path):
                 text = text.replace(line, code_fence)
         md = text
 
-    html = markdown2.markdown(md, extras=["footnotes", "fenced-code-blocks", "markdown_include.include"])
+    html = markdown2.markdown(md, extras=["footnotes", "fenced-code-blocks", "markdown_include.include", "tables", "header-ids"])
     return {
         "title": title,
         "slug": slug,
