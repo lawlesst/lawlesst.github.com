@@ -1,12 +1,13 @@
 {% extends "base.html" %}
 
-
 {% block content %}
-
-<h1 class="title">{{ title }}</h3>
-  <date>{{ date}}</date>
+<article class="post">
+  <header class="post-header">
+    <h1 class="title">{{ title }}</h1>
+    <time class="post-date" datetime="{{ date }}">{{ date }}</time>
+  </header>
   <div id="post-contents">
     {{ text|safe }}
   </div>
-
-  {% endblock %}
+</article>
+{% endblock %}

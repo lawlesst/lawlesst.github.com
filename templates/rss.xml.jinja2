@@ -6,25 +6,27 @@ The feed dict should be a logical representation of an RSS feed as a Python
 dict, including a list of dicts for the feed's items. This template will
 render the feed to RSS XML.
 -#}
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0"
      xmlns:atom="http://www.w3.org/2005/Atom"
+     xmlns:content="http://purl.org/rss/1.0/modules/content/"
      xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
-    <title>{{ name }}</title>
-    <link>{{ link }}</link>
-    <atom:link href="{{ feed_url }}" rel="self" type="application/rss+xml" />
-    <description>{{ description }}</description>
-    <pubDate>{{ pub_date.strftime('%a, %d %b %y %T') }} EST</pubDate>
-    <docs>http://blogs.law.harvard.edu/tech/rss</docs>
+    <title>{{ name|e }}</title>
+    <link>{{ link|e }}</link>
+    <atom:link href="{{ feed_url|e }}" rel="self" type="application/rss+xml" />
+    <description>{{ description|e }}</description>
+    <pubDate>{{ pub_date }}</pubDate>
+    <docs>https://www.rssboard.org/rss-specification</docs>
 
     {% for item in posts %}
     <item>
-       <title>{{ item.title }}</title>
-       <description>{{ item.description|safe }}</description>
-       <pubDate>{{ item.date_obj.strftime('%a, %d %b %y %T') }} EST</pubDate>
-       <guid isPermaLink="false">{{ item.link }}</guid>
-       <link>{{ item.link }}</link>
+       <title>{{ item.title|e }}</title>
+       <description>{{ item.description|e }}</description>
+       <content:encoded><![CDATA[{{ item.content_html|safe }}]]></content:encoded>
+       <pubDate>{{ item.pub_date_rfc2822 }}</pubDate>
+       <guid isPermaLink="false">{{ item.link|e }}</guid>
+       <link>{{ item.link|e }}</link>
        <dc:creator><![CDATA[Ted Lawless]]></dc:creator>
     </item>
     {% endfor %}

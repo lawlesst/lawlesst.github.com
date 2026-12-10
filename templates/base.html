@@ -1,14 +1,16 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if title %}{{ title }}{% else %}Ted Lawless{% endif %}</title>
   {% if config['ENV'] == 'development' %}
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   {% endif %}
-  <link rel="stylesheet" href="{{ url_for('static', filename='simple.min.css') }}">
+  <link rel="alternate" type="application/rss+xml" title="Ted Lawless" href="{{ url_for('rss') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
   {% block extra_head %}{% endblock %}
 </head>
@@ -19,32 +21,29 @@
 {%- set about = url_for('page', slug='about') -%}
 
 <body>
-  <header>
-    <h1>Ted Lawless</h1>
-    <nav>
+  <div class="container">
+    <header class="site-header">
+      <a class="site-title" href="{{ url_for('index') }}">Ted Lawless</a>
+      <nav aria-label="Primary">
+        <a {% if current_path==index %}aria-current="page" {% endif %}href="{{ url_for('index') }}">home</a>
+        <a {% if current_path==about %}aria-current="page" {% endif %}href="{{ url_for('page', slug='about') }}">about</a>
+        <a {% if current_path==archive %}aria-current="page" {% endif %}href="{{ url_for('archive') }}">archive</a>
+        <a href="{{ url_for('rss') }}">rss</a>
+      </nav>
+    </header>
 
-      <a {% if current_path==index %} aria-current="page" {% endif %} href="{{ url_for('index')}}">home</a>
-      <a {% if current_path==about %} aria-current="page" {% endif %}
-        href="{{ url_for('page', slug='about')}}">about</a>
-      <a {% if current_path==archive %} aria-current="page" {% endif %} href="{{ url_for('archive')}}">archive</a>
-    </nav>
-  </header>
-  <main>
-    {% block content %}
-    {% endblock %}
-  </main>
+    <main>
+      {% block content %}
+      {% endblock %}
+    </main>
 
-
-  <footer>
-    <a href="{{ url_for('page', slug='about') }}">Ted Lawless</a>, {{ current_year }}. <span class="last-updated">{%
-      if now %}Last
-      updated: {{
-      now }}. {% endif %}</span>
-  </footer>
+    <footer class="site-footer">
+      <span><a href="{{ url_for('page', slug='about') }}">Ted Lawless</a>, {{ current_year }}.</span>
+      {% if now %}<span class="last-updated">Last updated: {{ now }}.</span>{% endif %}
+    </footer>
   </div>
 
   {% block script %}{% endblock %}
-
 </body>
 
 </html>

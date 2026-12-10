@@ -1,15 +1,15 @@
 {% extends "base.html" %}
 
-
 {% block content %}
-
-<div id="recent-posts">
-  <h3>Posts</h3>
-  <ol>
-  {% for post in recent_posts %}
-      <li><a href="{{ url_for('post', slug=post.slug)}}">{{ post.title }}</a> - <date>{{ post.date }}</date></li>
-  {% endfor %}
-  <ol>
-</div>
-
+<section id="recent-posts">
+  <h1>Archive</h1>
+  <ul class="post-list">
+    {% for post in recent_posts %}
+    <li>
+      <time datetime="{{ post.date }}">{{ post.date }}</time>
+      <a href="{{ url_for('post', slug=post.slug) }}">{{ post.title }}</a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
 {% endblock %}

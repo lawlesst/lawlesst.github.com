@@ -5,8 +5,10 @@ Flask Frozen app to generate HTML for github pages.
 import glob
 import os
 from datetime import datetime
+from email.utils import format_datetime
 from html.parser import HTMLParser
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import dateparser
 import markdown2
@@ -18,7 +20,19 @@ cwd = os.getcwd()
 posts_dir = os.path.join(cwd, "content", "notebook")
 pages_dir = os.path.join(cwd, "content", "pages")
 is_deploy = os.getenv("env") == ""
-link = "http://lawlesst.github.io/"
+link = "https://lawlesst.github.io/"
+rss_tz = ZoneInfo("America/New_York")
+
+
+def summarize_html(html, max_chars=280):
+    """Return a clean, whitespace-normalized plain-text summary of HTML."""
+    f = HTMLFilter()
+    f.feed(html)
+    text = " ".join(f.text.split())
+    if len(text) <= max_chars:
+        return text
+    truncated = text[:max_chars].rsplit(" ", 1)[0].rstrip(".,;:")
+    return f"{truncated}..."
 
 # see: https://stackoverflow.com/a/55825140/758157
 class HTMLFilter(HTMLParser):
@@ -105,20 +119,17 @@ def rss():
     posts = index_posts()[:10]
     rss_posts = []
     for p in posts:
-        try:
-            f = HTMLFilter()
-            f.feed(p["html"])
-            p["description"] = ". ".join([f.strip() for f in f.text.split(". ")[:3]]) + "..."
-        except AttributeError:
-            p["description"] = None
-        p["link"] = f"{ link }notebook/{ p['slug'] }.html"
+        p["description"] = summarize_html(p["html"])
+        p["content_html"] = p["html"].replace("]]>", "]]]]><![CDATA[>")
+        p["pub_date_rfc2822"] = format_datetime(p["date_obj"].replace(tzinfo=rss_tz))
+        p["link"] = f"{link}notebook/{p['slug']}.html"
         rss_posts.append(p)
     d = {
         "name": "Ted Lawless",
         "link": link,
         "description": "Work notebook",
-        "feed_url": f"{link}/{url_for('rss')}",
-        "pub_date": datetime.now(),
+        "feed_url": f"{link.rstrip('/')}{url_for('rss')}",
+        "pub_date": format_datetime(datetime.now(rss_tz)),
         "posts": rss_posts,
     }
     template = render_template("rss.xml.jinja2", **d)
