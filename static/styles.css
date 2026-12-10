@@ -173,6 +173,7 @@ blockquote {
   color: var(--ink-muted);
   font-variant-numeric: tabular-nums;
   flex-shrink: 0;
+  width: 10ch;
 }
 
 .more-link {
@@ -194,6 +195,15 @@ blockquote {
   font-family: var(--font-mono);
   font-size: 0.85rem;
   color: var(--ink-muted);
+}
+
+.note {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  background: var(--bg-subtle);
+  border-left: 2px solid var(--accent);
+  padding: 0.5rem 0.85rem;
+  margin-bottom: 1.5rem;
 }
 
 /* Tables */
