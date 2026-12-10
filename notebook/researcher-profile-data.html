@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Usable sample researcher profile data</title>
+  
+  <link rel="stylesheet" href="/static/simple.min.css">
+  <link rel="stylesheet" href="/static/styles.css">
+  
+</head><body>
+  <header>
+    <h1>Ted Lawless</h1>
+    <nav>
+
+      <a  href="/">home</a>
+      <a 
+        href="/about.html">about</a>
+      <a  href="/archives.html">archive</a>
+    </nav>
+  </header>
+  <main>
+    
+
+<h1 class="title">Usable sample researcher profile data</h3>
+  <date>05-19-18</date>
+  <div id="post-contents">
+    <p>I've published a small <a href="https://github.com/lawlesst/researcher-profile-data">set of web harvesting scripts</a> to fetch information about researchers and their activities from the <a href="https://irp.nih.gov/our-research/principal-investigators">NIH Intramural Research Program</a> website.</p>
+
+<p>On various projects I've been involved with, it has been difficult to acquire usable sample, or test data, about researchers and their activities. You either need access to a HR system and a research information system (for the activities) or create <a href="https://github.com/lawlesst/vivo-sample-data">mock data</a>. Mock, or fake data, doesn't work well when you want to start integrating information across systems or develop tools to find new publications. It's hard to build a publication harvesting tool without real author names and research interests.</p>
+
+<div class="center-wrapper">
+<div class="github-card" data-github="lawlesst/researcher-profile-data" data-width="400" data-height="" data-theme="default"></div>
+<script src="//cdn.jsdelivr.net/github-cards/latest/widget.js"></script>
+</div>
+
+<p>To that end, the <a href="https://github.com/lawlesst/researcher-profile-data">scripts</a> I've published crawl the <a href="https://irp.nih.gov/our-research/principal-investigators">NIH Intramural Research Program</a> website and pull out profile information for the thousand or so researchers that are members of the program, including a name, email, photo, short biography research interests, and the Pubmed IDs for selected publications.</p>
+
+<p>A second script harvests the organizational structure of the program. Both types of data are outputted to a simple JSON structure that then can be mapped to your destination system. Here is an example profile:</p>
+
+<div class="codehilite">
+<pre><span></span><code><span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://irp.nih.gov/pi/veronica-alvarez"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Veronica Alicia Alvarez, Ph.D."</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Veronica Alicia Alvarez, Ph.D."</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"first"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Veronica"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"last"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Alvarez"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"middle"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Alicia"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"honors"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Ph.D."</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"email"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xxx@mail.nih.gov"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Senior Investigator"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"position_title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Senior Investigator"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"photo"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://irp.nih.gov/sites/default/files/pi/0013626077.jpg"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"bio"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Dr. Alvarez earned a Ph.D. degree in Neuroscience in 1997 from University of Buenos Aires, Argentina. She trained as a postdoctoral fellow with Dr. John Williams at the Vollum Institute, OHSU from 1998 to 2001 studying the firing properties of locus coerulues neurons and its modulation by opioids. She then trained with Dr. Bernardo Sabatini at Harvard Medical School from 2001-2007 where she studied mechanisms of functional and morphological plasticity at glutamatergic synapses using electrophysiology and two-photon imaging. In 2008, she established an independent research program at NIAAA where she is investigator and acting chief of the Section on Neuronal Structure."</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"research_interests"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">        </span><span class="nt">"pmids"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="s2">"25547712"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"21743470"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"21289199"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"26080439"</span>
+<span class="w">        </span><span class="p">],</span>
+<span class="w">        </span><span class="nt">"website"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://youtu.be/N9aFVrLVa7A"</span>
+<span class="w">    </span><span class="p">}</span>
+</code></pre>
+</div>
+
+<p>All of the outputted information is about real, working researchers and therefore can be used for integrating with other sources of data to populate a system you are either building or evaluating, e.g. <a href="http://vivoweb.org">VIVO</a>.</p>
+
+<p>Please leave a comment here or open an issue on the Github repo if you have questions or comments.</p>
+
+  </div>
+
+  
+  </main>
+
+
+  <footer>
+    <a href="/about.html">Ted Lawless</a>, 2026. <span class="last-updated">Last
+      updated: 12-10-2026 17:41. </span>
+  </footer>
+  </div>
+
+  
+
+</body>
+
+</html>

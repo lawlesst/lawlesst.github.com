@@ -1,0 +1,133 @@
+<?xml version="1.0"?>
+<rss version="2.0"
+     xmlns:atom="http://www.w3.org/2005/Atom"
+     xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Ted Lawless</title>
+    <link>http://lawlesst.github.io/</link>
+    <atom:link href="http://lawlesst.github.io///feed.rss" rel="self" type="application/rss+xml" />
+    <description>Work notebook</description>
+    <pubDate>Thu, 10 Dec 26 17:41:55 EST</pubDate>
+    <docs>http://blogs.law.harvard.edu/tech/rss</docs>
+
+    
+    <item>
+       <title>Fact-checking Spotify Wrapped 2026: the case of John Prine</title>
+       <description>Editor's note: see AI disclosure below
+
+Like many people across the world this week, I was pleased to browse through my 2026 Spotify Wrapped list. However, this year it was met with more surprise than in past years. I assumed there was an error...</description>
+       <pubDate>Thu, 10 Dec 26 00:00:00 EST</pubDate>
+       <guid isPermaLink="false">http://lawlesst.github.io/notebook/wrapped-26.html</guid>
+       <link>http://lawlesst.github.io/notebook/wrapped-26.html</link>
+       <dc:creator><![CDATA[Ted Lawless]]></dc:creator>
+    </item>
+    
+    <item>
+       <title>Creating Spotify Playlists via the Spotify API</title>
+       <description>I've recently pushed code to Github for a little hobby project I've been working. There are public radio music shows that I enjoy but am often not able to listen to because they are aired at a time that I'm busy. It's more convenient to listen on demand...</description>
+       <pubDate>Sun, 20 Aug 23 00:00:00 EST</pubDate>
+       <guid isPermaLink="false">http://lawlesst.github.io/notebook/spotify-playlists.html</guid>
+       <link>http://lawlesst.github.io/notebook/spotify-playlists.html</link>
+       <dc:creator><![CDATA[Ted Lawless]]></dc:creator>
+    </item>
+    
+    <item>
+       <title>Importing Python code by file reference and inspecting classes</title>
+       <description>I recently had a use case for importing Python code by reference to its full file path, inspecting each class found within the source, and performing a task if a particular attribute was found. This was for a command-line interface (CLI) and I wanted the script to be run like the following:
+
+$ python inspect_source.py /full/path/to/source.py
+
+My initial scan of stackoverflow answers didn't provide a solution for exactly what I wanted to do in this case. So I turned to my other favorite resource, Python 3 Module of the Week, and read up on the standard library's importlib and inspect modules...</description>
+       <pubDate>Fri, 18 Aug 23 00:00:00 EST</pubDate>
+       <guid isPermaLink="false">http://lawlesst.github.io/notebook/python-class-inspection.html</guid>
+       <link>http://lawlesst.github.io/notebook/python-class-inspection.html</link>
+       <dc:creator><![CDATA[Ted Lawless]]></dc:creator>
+    </item>
+    
+    <item>
+       <title>Fix the docs - SQL Server and Docker on a Mac</title>
+       <description>I recently setup Microsoft SQL Server on a Macbook and found a simple error in Microsoft's documentation. Since I didn't quickly find an answer in the normal places (Google -> Stack Overflow), I thought I would post it here in case it saves someone a few minutes. From Microsoft's "Get started with SQL Server" documentation, which is otherwise quite good and nicely organized, Step 1.1 ((https://www.microsoft.com/en-us/sql-server/developer-get-started/python/mac/)) lists two commands for pulling a Docker image from Docker Hub and running it...</description>
+       <pubDate>Fri, 07 Jan 22 00:00:00 EST</pubDate>
+       <guid isPermaLink="false">http://lawlesst.github.io/notebook/mssql-server-docker.html</guid>
+       <link>http://lawlesst.github.io/notebook/mssql-server-docker.html</link>
+       <dc:creator><![CDATA[Ted Lawless]]></dc:creator>
+    </item>
+    
+    <item>
+       <title>Automatically extracting keyphrases from text</title>
+       <description>I've posted an explainer/guide to how we are automatically extracting keyphrases for Constellate, a new text analytics service from JSTOR and Portico.
+
+We are defining keyphrases as up to three word phrases that are key, or important, to the overall subject matter of the document. Keyphrase is often used interchangeably with keywords, but we are opting to use the former since it's more descriptive. We did a fair amount of reading to grasp prior art in this area, extracting keyphrases is a long standing research topic in information retrieval and natural language processing, and ended up developing a custom solution based on term frequency in the Constellate corpus...</description>
+       <pubDate>Mon, 19 Jul 21 00:00:00 EST</pubDate>
+       <guid isPermaLink="false">http://lawlesst.github.io/notebook/constellate-keyphrases.html</guid>
+       <link>http://lawlesst.github.io/notebook/constellate-keyphrases.html</link>
+       <dc:creator><![CDATA[Ted Lawless]]></dc:creator>
+    </item>
+    
+    <item>
+       <title>Datasette hosting costs</title>
+       <description>I've been hosting a Datasette (https://baseballdb.lawlesst.net, aka baseballdb) of historical baseball data for a few years and the last year or so it has been hosted on Google Cloud Run. I thought I would share my hosting costs for 2020 as a point of reference for others who might be interested in running a Datasette but aren't sure how much it may cost.
+
+The total hosting cost on Google Cloud Run for 2020 for the baseballdb was $51.31, or a monthly average of about $4.28 USD. The monthly bill did vary a fair amount from as high as $13 in May to as low as $2 in March...</description>
+       <pubDate>Sat, 16 Jan 21 00:00:00 EST</pubDate>
+       <guid isPermaLink="false">http://lawlesst.github.io/notebook/datasette-hosting.html</guid>
+       <link>http://lawlesst.github.io/notebook/datasette-hosting.html</link>
+       <dc:creator><![CDATA[Ted Lawless]]></dc:creator>
+    </item>
+    
+    <item>
+       <title>Connecting Python's RDFLib to AWS Neptune</title>
+       <description>I've written previously about using Python's RDFLib to connect to various triple stores. For a current project, I'm using Amazon Neptune as a triple store and the RDFLib SPARQLStore implemenation did not work out of the box. I thought I would share my solution.
+
+The problem
+
+Neptune returns ntriples by default and RDFLib, by default in version 4.2.2, is expecting CONSTRUCT queries to return RDF/XML...</description>
+       <pubDate>Fri, 15 Mar 19 00:00:00 EST</pubDate>
+       <guid isPermaLink="false">http://lawlesst.github.io/notebook/rdflib-neptune.html</guid>
+       <link>http://lawlesst.github.io/notebook/rdflib-neptune.html</link>
+       <dc:creator><![CDATA[Ted Lawless]]></dc:creator>
+    </item>
+    
+    <item>
+       <title>Usable sample researcher profile data</title>
+       <description>I've published a small set of web harvesting scripts to fetch information about researchers and their activities from the NIH Intramural Research Program website.
+
+On various projects I've been involved with, it has been difficult to acquire usable sample, or test data, about researchers and their activities. You either need access to a HR system and a research information system (for the activities) or create mock data. Mock, or fake data, doesn't work well when you want to start integrating information across systems or develop tools to find new publications...</description>
+       <pubDate>Sat, 19 May 18 00:00:00 EST</pubDate>
+       <guid isPermaLink="false">http://lawlesst.github.io/notebook/researcher-profile-data.html</guid>
+       <link>http://lawlesst.github.io/notebook/researcher-profile-data.html</link>
+       <dc:creator><![CDATA[Ted Lawless]]></dc:creator>
+    </item>
+    
+    <item>
+       <title>Exploring 10 years of the New Yorker Fiction Podcast with Wikidata</title>
+       <description>Note: The online Datasette that supported the sample queries below is no longer available. The raw data is at: https://github.com/lawlesst/new-yorker-fiction-podcast-data.
+
+
+The New Yorker Fiction Podcast recently celebrated its ten year anniversary. For those of you not familiar, this is a monthly podcast hosted by New Yorker fiction editor Deborah Treisman where a writer who has published a short story in the New Yorker selects a favorite story from the magazine's archive and reads and discusses it on the podcast with Treissman.1
+
+I've been a regular listener to the podcast since it started in 2007 and thought it would be fun to look a little deeper at who has been invited to read and what authors they selected to read and discuss.
+
+The New Yorker posts all episodes of the Fiction podcast on their website in nice clean, browseable HTML pages...</description>
+       <pubDate>Tue, 06 Feb 18 00:00:00 EST</pubDate>
+       <guid isPermaLink="false">http://lawlesst.github.io/notebook/nyer-fiction.html</guid>
+       <link>http://lawlesst.github.io/notebook/nyer-fiction.html</link>
+       <dc:creator><![CDATA[Ted Lawless]]></dc:creator>
+    </item>
+    
+    <item>
+       <title>Now Publishing Complete Lahman Baseball Database with Datasette</title>
+       <description>Summary: The Datasette API available at https://baseballdb.lawlesst.net now contains the full Lahman Baseball Database.
+
+
+In a previous post, I described how I'm using Datasette to publish a subset of the Lahman Baseball Database. At that time, I only published three of the 27 tables available in the database. I've since expanded that Datasette API to include the complete Baseball Database.
+
+The process for this was quite straightforward...</description>
+       <pubDate>Sun, 03 Dec 17 00:00:00 EST</pubDate>
+       <guid isPermaLink="false">http://lawlesst.github.io/notebook/baseball-datasette-full.html</guid>
+       <link>http://lawlesst.github.io/notebook/baseball-datasette-full.html</link>
+       <dc:creator><![CDATA[Ted Lawless]]></dc:creator>
+    </item>
+    
+  </channel>
+</rss>

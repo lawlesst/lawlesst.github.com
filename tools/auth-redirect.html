@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Auth Redirect Helper</title>
+  
+  <link rel="stylesheet" href="/static/simple.min.css">
+  <link rel="stylesheet" href="/static/styles.css">
+  
+</head><body>
+  <header>
+    <h1>Ted Lawless</h1>
+    <nav>
+
+      <a  href="/">home</a>
+      <a 
+        href="/about.html">about</a>
+      <a  href="/archives.html">archive</a>
+    </nav>
+  </header>
+  <main>
+    
+
+<h2>Auth Redirect Helper</h2>
+<div id="page-contents">
+    <h3>Your authentication code</h3>
+    <code id="params"></code>
+    <h5>What is this?</h5>
+    <p>Just a little helper to assist with getting an authentication redirect code from Spotify.</p>
+    <p>To complete the authentication workflow, run:</p>
+    <code>
+        python authorization.py refresh-token --code <span id="code-arg"></span>
+    </code>
+</div>
+
+
+  </main>
+
+
+  <footer>
+    <a href="/about.html">Ted Lawless</a>, 2026. <span class="last-updated">Last
+      updated: 12-10-2026 17:41. </span>
+  </footer>
+  </div>
+
+  
+<script>
+    const queryString = window.location.search;
+    const urlParams = new URLSearchParams(queryString);
+    const code = urlParams.get("code");
+    document.getElementById("params").textContent = code
+    document.getElementById("code-arg").textContent = code
+</script>
+
+
+
+</body>
+
+</html>
