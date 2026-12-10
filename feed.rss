@@ -1,131 +1,499 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0"
      xmlns:atom="http://www.w3.org/2005/Atom"
+     xmlns:content="http://purl.org/rss/1.0/modules/content/"
      xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
     <title>Ted Lawless</title>
-    <link>http://lawlesst.github.io/</link>
-    <atom:link href="http://lawlesst.github.io///feed.rss" rel="self" type="application/rss+xml" />
+    <link>https://lawlesst.github.io/</link>
+    <atom:link href="https://lawlesst.github.io/feed.rss" rel="self" type="application/rss+xml" />
     <description>Work notebook</description>
-    <pubDate>Thu, 10 Dec 26 17:41:55 EST</pubDate>
-    <docs>http://blogs.law.harvard.edu/tech/rss</docs>
+    <pubDate>Thu, 10 Dec 2026 17:48:45 -0500</pubDate>
+    <docs>https://www.rssboard.org/rss-specification</docs>
 
     
     <item>
        <title>Fact-checking Spotify Wrapped 2026: the case of John Prine</title>
-       <description>Editor's note: see AI disclosure below
+       <description>Editor&#39;s note: see AI disclosure below Like many people across the world this week, I was pleased to browse through my 2026 Spotify Wrapped list. However, this year it was met with more surprise than in past years. I assumed there was an error. My third most frequent artist was...</description>
+       <content:encoded><![CDATA[<p><em>Editor's note: see <a href="#ai-disclosure">AI disclosure below</a></em></p>
 
-Like many people across the world this week, I was pleased to browse through my 2026 Spotify Wrapped list. However, this year it was met with more surprise than in past years. I assumed there was an error...</description>
-       <pubDate>Thu, 10 Dec 26 00:00:00 EST</pubDate>
-       <guid isPermaLink="false">http://lawlesst.github.io/notebook/wrapped-26.html</guid>
-       <link>http://lawlesst.github.io/notebook/wrapped-26.html</link>
+<p>Like many people across the world this week, I was pleased to browse through my 2026 Spotify Wrapped list. However, this year it was met with more surprise than in past years. I assumed there was an error. My third most frequent artist was a surprise. It must have been an error. Does Spotify count skips? No, a track is only counted after 30 seconds of listening. </p>
+
+<p>Apparently, I listened to a lot of John Prine. While I'm a great appreciator of John Prine's music - see his <a href="https://freshairarchive.org/guests/john-prine">wonderful interviews with Terry Gross</a> where among other beautiful insights he describes starting to write songs while working as a mailman in Chicago and writing multiple classics during the first writing workshop he participated in - Spotify decided sometime around late 2024 that I need to listen to him many times a day, every day. I've had to skip his songs and add rules to <a href="./spotify-playlists.html">my playlist harvesters</a> to try to exclude him. I can't bring myself to check the "exclude from my taste profile" button. So Spotify continues to feed me his songs like I'm an underweight toddler in a high chair. I'll find him in mixes, in smart shuffles, in other artist's radio...</p>
+
+<p>Then I remembered that I have a way to confirm or deny this finding. Was John Prine really my third most frequently listened to artist in '26? </p>
+
+<p>Due to a fun data side quest I went on around this spring, I have a Google BigQuery table of all the tracks I've listened to on Spotify since May 2026. Each morning a Google Cloud Run Job queries the Spotify API to find what I listened to recently and stuffs it into this table. Then I remembered that I had <a href="https://last.fm">last.fm</a> in the aughts. I hadn't logged in in about 10 years. So I did. I found that I had listening history from 2007, some from 2008, and steady use from 2009-11. Remember the iTunes extension that would "scrobble" your listened tracks on your laptop to last.fm? Anyway, I loaded anything into GBQ that last.fm knew I listened to. Now I had music listening history across 19 years! Admittedly spotty (pun I guess) for many of those years. But data nonetheless. This is starting to sound like a partially-baked version of <a href="https://en.wikipedia.org/wiki/MyLifeBits">MyLifeBits</a>, which I became aware of through this excellent <a href="https://www.newyorker.com/magazine/2007/05/28/remember-this">2007 piece in the New Yorker</a> (I wish I had a GBQ table of New Yorker articles I partially read and fully read from the last 19 years) that chronicles the late <a href="https://en.wikipedia.org/wiki/Gordon_Bell">Gordon Bell's</a> life-logging efforts.</p>
+
+<p>So my AI agent was able to answer my question with a little SQL, did I really listen to that much John Prine in '26? Yes. Just as Spotify said. I shouldn't have doubted it. I've succumbed to their listening algorithm. </p>
+
+<p>But this also nudged me to do something more than a super polished, witty, expertly animated, ho hum (yawn) online interactive Wrapped display, a table showing artists that were in my heavy rotation in 2009-2011 and 2024-26. Those in bold span the fifteen year time span. Those with asterisks, I didn't pick. Spotify did. And the algorithm is hard to stop. </p>
+
+<h4 id="comparing-listening-across-fifteen-years">Comparing listening across fifteen years</h4>
+
+<table>
+<thead>
+<tr>
+  <th style="text-align:right;">Rank</th>
+  <th>2009–2011</th>
+  <th style="text-align:right;">Days Listened</th>
+  <th>2024–2026</th>
+  <th style="text-align:right;">Days Listened</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right;">1</td>
+  <td><a href="https://en.wikipedia.org/wiki/Steve_Earle">Steve Earle</a></td>
+  <td style="text-align:right;">73</td>
+  <td><a href="https://www.deanjohnsongs.com/">Dean Johnson</a></td>
+  <td style="text-align:right;">279</td>
+</tr>
+<tr>
+  <td style="text-align:right;">2</td>
+  <td><a href="https://en.wikipedia.org/wiki/Townes_Van_Zandt">Townes Van Zandt</a></td>
+  <td style="text-align:right;">65</td>
+  <td><a href="https://en.wikipedia.org/wiki/James_McMurtry">James McMurtry</a></td>
+  <td style="text-align:right;">155</td>
+</tr>
+<tr>
+  <td style="text-align:right;">3</td>
+  <td><a href="https://en.wikipedia.org/wiki/The_Band">The Band</a></td>
+  <td style="text-align:right;">59</td>
+  <td><a href="https://en.wikipedia.org/wiki/Willie_Nelson">Willie Nelson</a></td>
+  <td style="text-align:right;">155</td>
+</tr>
+<tr>
+  <td style="text-align:right;">4</td>
+  <td><a href="https://en.wikipedia.org/wiki/Guy_Clark">Guy Clark</a></td>
+  <td style="text-align:right;">57</td>
+  <td><strong><a href="https://en.wikipedia.org/wiki/Justin_Townes_Earle">Justin Townes Earle</a></strong></td>
+  <td style="text-align:right;">152</td>
+</tr>
+<tr>
+  <td style="text-align:right;">5</td>
+  <td><strong><a href="https://en.wikipedia.org/wiki/John_Prine">John Prine</a></strong></td>
+  <td style="text-align:right;">55</td>
+  <td><strong><a href="https://en.wikipedia.org/wiki/Neil_Young">Neil Young</a></strong></td>
+  <td style="text-align:right;">151</td>
+</tr>
+<tr>
+  <td style="text-align:right;">6</td>
+  <td><a href="https://en.wikipedia.org/wiki/Gillian_Welch">Gillian Welch</a></td>
+  <td style="text-align:right;">52</td>
+  <td><strong><a href="https://en.wikipedia.org/wiki/John_Prine">John Prine</a></strong></td>
+  <td style="text-align:right;">139</td>
+</tr>
+<tr>
+  <td style="text-align:right;">7</td>
+  <td><strong><a href="https://en.wikipedia.org/wiki/Justin_Townes_Earle">Justin Townes Earle</a></strong></td>
+  <td style="text-align:right;">50</td>
+  <td><a href="https://en.wikipedia.org/wiki/Bob_Dylan">Bob Dylan</a></td>
+  <td style="text-align:right;">119</td>
+</tr>
+<tr>
+  <td style="text-align:right;">8</td>
+  <td><a href="https://en.wikipedia.org/wiki/The_Jayhawks">The Jayhawks</a></td>
+  <td style="text-align:right;">48</td>
+  <td><a href="https://en.wikipedia.org/wiki/Grateful_Dead">Grateful Dead</a></td>
+  <td style="text-align:right;">110</td>
+</tr>
+<tr>
+  <td style="text-align:right;">9</td>
+  <td><a href="https://en.wikipedia.org/wiki/Jackson_C._Frank">Jackson C. Frank</a></td>
+  <td style="text-align:right;">47</td>
+  <td><a href="https://en.wikipedia.org/wiki/Jason_Isbell">Jason Isbell</a></td>
+  <td style="text-align:right;">108</td>
+</tr>
+<tr>
+  <td style="text-align:right;">10</td>
+  <td><a href="https://en.wikipedia.org/wiki/Uncle_Tupelo">Uncle Tupelo</a></td>
+  <td style="text-align:right;">46</td>
+  <td><strong><a href="https://en.wikipedia.org/wiki/Lucinda_Williams">Lucinda Williams</a></strong>*</td>
+  <td style="text-align:right;">108</td>
+</tr>
+<tr>
+  <td style="text-align:right;">11</td>
+  <td><a href="https://en.wikipedia.org/wiki/Son_Volt">Son Volt</a></td>
+  <td style="text-align:right;">44</td>
+  <td><a href="https://en.wikipedia.org/wiki/Charley_Crockett">Charley Crockett</a>*</td>
+  <td style="text-align:right;">103</td>
+</tr>
+<tr>
+  <td style="text-align:right;">12</td>
+  <td><strong><a href="https://en.wikipedia.org/wiki/Neil_Young">Neil Young</a></strong></td>
+  <td style="text-align:right;">43</td>
+  <td><a href="https://en.wikipedia.org/wiki/Drive-By_Truckers">Drive-By Truckers</a></td>
+  <td style="text-align:right;">102</td>
+</tr>
+<tr>
+  <td style="text-align:right;">13</td>
+  <td><a href="https://en.wikipedia.org/wiki/Ray_LaMontagne">Ray LaMontagne</a></td>
+  <td style="text-align:right;">43</td>
+  <td><a href="https://en.wikipedia.org/wiki/Kathleen_Edwards">Kathleen Edwards</a></td>
+  <td style="text-align:right;">100</td>
+</tr>
+<tr>
+  <td style="text-align:right;">14</td>
+  <td><a href="https://en.wikipedia.org/wiki/Gram_Parsons">Gram Parsons</a></td>
+  <td style="text-align:right;">43</td>
+  <td><a href="https://en.wikipedia.org/wiki/Neko_Case">Neko Case</a></td>
+  <td style="text-align:right;">99</td>
+</tr>
+<tr>
+  <td style="text-align:right;">15</td>
+  <td><strong><a href="https://en.wikipedia.org/wiki/Lucinda_Williams">Lucinda Williams</a></strong></td>
+  <td style="text-align:right;">43</td>
+  <td><a href="https://en.wikipedia.org/wiki/Kacy_%26_Clayton">Kacy &amp; Clayton</a></td>
+  <td style="text-align:right;">98</td>
+</tr>
+</tbody>
+</table>
+
+<p>Some fun things to note, last.fm - at least when I was an active user - has a radio model where you seed it with something you like and it just plays. You don't get to choose. Spotify allows you to play anything you want. I also listen to Spotify quite a bit more, probably because it's on a smartphone in my pocket where last.fm was confined to a laptop. </p>
+
+<h5 id="ai-disclosure">AI disclosure</h5>
+
+<p>I've attempted to write this post the way one may have back in 2024, by typing the words into a text editor (remember those) to form sentences. I did not rely on AI for the writing. See below for ways that it was helpful.</p>
+
+<p>Ways I used AI to draft this post:</p>
+
+<ul>
+<li>query my GBQ table for listening history</li>
+<li>discover that I hadn't captured as much listening history as I thought. Although two groups of three solid years 15 years apart isn't so bad</li>
+<li>find Wikipedia URLs for artists</li>
+<li>find a better way to summarize my listening history</li>
+<li>copy editing</li>
+</ul>
+]]></content:encoded>
+       <pubDate>Thu, 10 Dec 2026 00:00:00 -0500</pubDate>
+       <guid isPermaLink="false">https://lawlesst.github.io/notebook/wrapped-26.html</guid>
+       <link>https://lawlesst.github.io/notebook/wrapped-26.html</link>
        <dc:creator><![CDATA[Ted Lawless]]></dc:creator>
     </item>
     
     <item>
        <title>Creating Spotify Playlists via the Spotify API</title>
-       <description>I've recently pushed code to Github for a little hobby project I've been working. There are public radio music shows that I enjoy but am often not able to listen to because they are aired at a time that I'm busy. It's more convenient to listen on demand...</description>
-       <pubDate>Sun, 20 Aug 23 00:00:00 EST</pubDate>
-       <guid isPermaLink="false">http://lawlesst.github.io/notebook/spotify-playlists.html</guid>
-       <link>http://lawlesst.github.io/notebook/spotify-playlists.html</link>
+       <description>I&#39;ve recently pushed code to Github for a little hobby project I&#39;ve been working. There are public radio music shows that I enjoy but am often not able to listen to because they are aired at a time that I&#39;m busy. It&#39;s more convenient to listen on demand. I also spend most of my...</description>
+       <content:encoded><![CDATA[<p>I've recently pushed <a href="https://github.com/lawlesst/spotify-playlists">code</a> to Github for a little hobby project I've been working. There are public radio music shows that I enjoy but am often not able to listen to because they are aired at a time that I'm busy. It's more convenient to listen on demand. I also spend most of my listening time in the Spotify app so I would rather listen there even if the show offers a feed from their site, and many don't. </p>
+
+<p>While exploring the possibility of creating Spotify playlists of these shows, I learned that many of them publish their playlists on their show sites using an undocumented API provided by National Public Radio. I was able to use my browser to determine what HTTP calls I need to make to get the latest episodes and the tracks played. I was then able (after a rather steep learning curve) use the <a href="https://developer.spotify.com/documentation/web-api">Spotify API</a> to create playlists for the shows I'm interested in. </p>
+
+<p>Now I'm able to run a script that will harvest the playlists for shows I'm interested in and update Spotify playlists that I can listen to at my convenience. I miss the DJ's introduction to songs and any local flavor of the show but it allows me to hear the music on demand. As I listen, the tracks become part of my Spotify listening history that can be mined by Spotify to offer me additional recommendations. </p>
+
+<p>Since there were a few technical hurdles, mostly around authentication, with the Spotify API, I posted my <a href="https://github.com/lawlesst/spotify-playlists">code</a> for others to review. I may post more in-depth about this later. The <a href="https://github.com/lawlesst/spotify-playlists">project README</a> also includes more details on how to get started with the Spotify API.</p>
+
+<p>Here are some of the shows I'm harvesting and their corresponding public Spotify playlist that I've created. You should still donate to your favorite public radio station. </p>
+
+<ul>
+<li><a href="https://www.wemu.org/show/the-roots-music-project-with-jeremy-baldwin">WEMU Roots Music Project with Jeremy Baldwin</a> - <a href="https://open.spotify.com/playlist/5CL6kh3r9obk4N7T5wPwnt?si=34bc11c915ac4655">playlist</a></li>
+<li><a href="https://www.hppr.org/show/high-plains-morning">HPPR: High Plains Morning</a> - <a href="https://open.spotify.com/playlist/7iVnCseOptNviUNe8nRPGp?si=12c7c9fcfee1475a">playlist</a></li>
+<li><a href="https://www.wncw.org/show/cosmic-american-music-show">WNCW: Cosmic American Music Show</a> - <a href="https://open.spotify.com/playlist/4y3IOtVq0MSGODMZMNQuuE?si=fed2f69a703e45fe">playlist</a></li>
+</ul>
+]]></content:encoded>
+       <pubDate>Sun, 20 Aug 2023 00:00:00 -0400</pubDate>
+       <guid isPermaLink="false">https://lawlesst.github.io/notebook/spotify-playlists.html</guid>
+       <link>https://lawlesst.github.io/notebook/spotify-playlists.html</link>
        <dc:creator><![CDATA[Ted Lawless]]></dc:creator>
     </item>
     
     <item>
        <title>Importing Python code by file reference and inspecting classes</title>
-       <description>I recently had a use case for importing Python code by reference to its full file path, inspecting each class found within the source, and performing a task if a particular attribute was found. This was for a command-line interface (CLI) and I wanted the script to be run like the following:
+       <description>I recently had a use case for importing Python code by reference to its full file path, inspecting each class found within the source, and performing a task if a particular attribute was found. This was for a command-line interface (CLI) and I wanted the script to be run like...</description>
+       <content:encoded><![CDATA[<p>I recently had a use case for importing Python code by reference to its full file path, inspecting each class found within the source, and performing a task if a particular attribute was found. This was for a command-line interface (CLI) and I wanted the script to be run like the following:</p>
 
-$ python inspect_source.py /full/path/to/source.py
+<p><code>$ python inspect_source.py /full/path/to/source.py</code></p>
 
-My initial scan of stackoverflow answers didn't provide a solution for exactly what I wanted to do in this case. So I turned to my other favorite resource, Python 3 Module of the Week, and read up on the standard library's importlib and inspect modules...</description>
-       <pubDate>Fri, 18 Aug 23 00:00:00 EST</pubDate>
-       <guid isPermaLink="false">http://lawlesst.github.io/notebook/python-class-inspection.html</guid>
-       <link>http://lawlesst.github.io/notebook/python-class-inspection.html</link>
+<p>My initial scan of <a href="https://stackoverflow.com/search?q=import+python+code+and+inspect+classes">stackoverflow answers</a> didn't provide a solution for exactly what I wanted to do in this case. So I turned to my other favorite resource, <a href="https://pymotw.com/3/index.html">Python 3 Module of the Week</a>, and read up on the standard library's <a href="https://pymotw.com/3/importlib/index.html">importlib</a> and <a href="https://pymotw.com/3/inspect/index.html">inspect</a> modules. I was able to piece this together.</p>
+
+<div class="codehilite">
+<pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">importlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">inspect</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="n">source_path</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+
+<span class="n">cwd</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span>
+<span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">source_path</span><span class="p">)</span>
+
+<span class="n">module_name</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">stem</span>
+
+<span class="c1"># Append the parent of the source_path to the python path</span>
+<span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">parent</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Importing </span><span class="si">{</span><span class="n">source_path</span><span class="si">}</span><span class="s2"> as </span><span class="si">{</span><span class="n">module_name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># Import the source code as a module.</span>
+<span class="n">imported_source</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="n">module_name</span><span class="p">)</span>
+
+<span class="c1"># Use inspect to get all classes.</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">_class</span> <span class="ow">in</span> <span class="n">inspect</span><span class="o">.</span><span class="n">getmembers</span><span class="p">(</span><span class="n">imported_source</span><span class="p">,</span> <span class="n">inspect</span><span class="o">.</span><span class="n">isclass</span><span class="p">):</span>
+    <span class="c1"># Check for existence of the target attribute.</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">attrib</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">_class</span><span class="p">,</span> <span class="s2">"my_target_attribute"</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">AttributeError</span><span class="p">:</span>
+        <span class="k">continue</span>
+    <span class="k">if</span> <span class="n">attrib</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">continue</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="c1"># If the attribute is found, do something.</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> -- do something with the target attribute."</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<p>This solution requires that all modules imported by the source file already exist in your environment. Otherwise you will get import errors.</p>
+]]></content:encoded>
+       <pubDate>Fri, 18 Aug 2023 00:00:00 -0400</pubDate>
+       <guid isPermaLink="false">https://lawlesst.github.io/notebook/python-class-inspection.html</guid>
+       <link>https://lawlesst.github.io/notebook/python-class-inspection.html</link>
        <dc:creator><![CDATA[Ted Lawless]]></dc:creator>
     </item>
     
     <item>
        <title>Fix the docs - SQL Server and Docker on a Mac</title>
-       <description>I recently setup Microsoft SQL Server on a Macbook and found a simple error in Microsoft's documentation. Since I didn't quickly find an answer in the normal places (Google -> Stack Overflow), I thought I would post it here in case it saves someone a few minutes. From Microsoft's "Get started with SQL Server" documentation, which is otherwise quite good and nicely organized, Step 1.1 ((https://www.microsoft.com/en-us/sql-server/developer-get-started/python/mac/)) lists two commands for pulling a Docker image from Docker Hub and running it...</description>
-       <pubDate>Fri, 07 Jan 22 00:00:00 EST</pubDate>
-       <guid isPermaLink="false">http://lawlesst.github.io/notebook/mssql-server-docker.html</guid>
-       <link>http://lawlesst.github.io/notebook/mssql-server-docker.html</link>
+       <description>I recently setup Microsoft SQL Server on a Macbook and found a simple error in Microsoft&#39;s documentation. Since I didn&#39;t quickly find an answer in the normal places (Google -&gt; Stack Overflow), I thought I would post it here in case it saves someone a few minutes. From...</description>
+       <content:encoded><![CDATA[<p>I recently setup Microsoft SQL Server on a Macbook and found a simple error in Microsoft's documentation. Since I didn't quickly find an answer in the normal places (Google -> Stack Overflow), I thought I would post it here in case it saves someone a few minutes. </p>
+
+<p>From Microsoft's "Get started with SQL Server" documentation, which is otherwise quite good and nicely organized, Step 1.1 ((https://www.microsoft.com/en-us/sql-server/developer-get-started/python/mac/)) lists two commands for pulling a Docker image from Docker Hub and running it. The path to the Docker location is incorrect and you will receive an error message when trying to pull the image. </p>
+
+<p>The <code>docker pull</code> command:</p>
+
+<pre><code>sudo docker pull microsoft/mssql-server-linux:2017-latest
+</code></pre>
+
+<p>Should be changed to:</p>
+
+<pre><code>sudo docker pull mcr.microsoft.com/mssql/server:2017-latest
+</code></pre>
+
+<p>Note: Microsoft does have a chat window embedded on this site and I thought that I could submit an error report that way but the chat window requires you to authenticate with Gitter, which points you to Oauth via Github, and the Oauth message is kind of scary regarding the amount of access you will be giving Gitter, as Oauth with Github usually is. So I stopped there.</p>
+]]></content:encoded>
+       <pubDate>Fri, 07 Jan 2022 00:00:00 -0500</pubDate>
+       <guid isPermaLink="false">https://lawlesst.github.io/notebook/mssql-server-docker.html</guid>
+       <link>https://lawlesst.github.io/notebook/mssql-server-docker.html</link>
        <dc:creator><![CDATA[Ted Lawless]]></dc:creator>
     </item>
     
     <item>
        <title>Automatically extracting keyphrases from text</title>
-       <description>I've posted an explainer/guide to how we are automatically extracting keyphrases for Constellate, a new text analytics service from JSTOR and Portico.
+       <description>I&#39;ve posted an explainer/guide to how we are automatically extracting keyphrases for Constellate, a new text analytics service from JSTOR and Portico. We are defining keyphrases as up to three word phrases that are key, or important, to the overall subject matter of the...</description>
+       <content:encoded><![CDATA[<p>I've <a href="https://constellate.org/docs/what-is-a-constellate-keyphrase">posted an explainer/guide</a> to how we are automatically extracting keyphrases for <a href="https://constellate.org">Constellate</a>, a new text analytics service from JSTOR and Portico.</p>
 
-We are defining keyphrases as up to three word phrases that are key, or important, to the overall subject matter of the document. Keyphrase is often used interchangeably with keywords, but we are opting to use the former since it's more descriptive. We did a fair amount of reading to grasp prior art in this area, extracting keyphrases is a long standing research topic in information retrieval and natural language processing, and ended up developing a custom solution based on term frequency in the Constellate corpus...</description>
-       <pubDate>Mon, 19 Jul 21 00:00:00 EST</pubDate>
-       <guid isPermaLink="false">http://lawlesst.github.io/notebook/constellate-keyphrases.html</guid>
-       <link>http://lawlesst.github.io/notebook/constellate-keyphrases.html</link>
+<p>We are defining keyphrases as up to three word phrases that are key, or important, to the overall subject matter of the document. Keyphrase is often used interchangeably with keywords, but we are opting to use the former since it's more descriptive. We did a fair amount of reading to grasp prior art in this area, extracting keyphrases is a long standing research topic in information retrieval and natural language processing, and ended up developing a custom solution based on term frequency in the Constellate corpus. If you are interested in this work generally, and not just the Constellate implementation, Burton DeWilde has published an excellent primer on <a href="https://bdewilde.github.io/blog/2014/09/23/intro-to-automatic-keyphrase-extraction/">automated keyphrase extraction</a>.</p>
+
+<p>More information about <a href="https://constellate.org/docs/about">Constellate can be found here</a>.</p>
+
+<p><em>Disclaimer: this is a work-related post. I don't intend to speak for my employer, <a href="https://ithaka.org/">Ithaka</a>. Any opinions expressed are my own.</em></p>
+]]></content:encoded>
+       <pubDate>Mon, 19 Jul 2021 00:00:00 -0400</pubDate>
+       <guid isPermaLink="false">https://lawlesst.github.io/notebook/constellate-keyphrases.html</guid>
+       <link>https://lawlesst.github.io/notebook/constellate-keyphrases.html</link>
        <dc:creator><![CDATA[Ted Lawless]]></dc:creator>
     </item>
     
     <item>
        <title>Datasette hosting costs</title>
-       <description>I've been hosting a Datasette (https://baseballdb.lawlesst.net, aka baseballdb) of historical baseball data for a few years and the last year or so it has been hosted on Google Cloud Run. I thought I would share my hosting costs for 2020 as a point of reference for others who might be interested in running a Datasette but aren't sure how much it may cost.
+       <description>I&#39;ve been hosting a Datasette (https://baseballdb.lawlesst.net, aka baseballdb) of historical baseball data for a few years and the last year or so it has been hosted on Google Cloud Run. I thought I would share my hosting costs for 2020 as a point of reference for others who...</description>
+       <content:encoded><![CDATA[<p>I've been hosting a <a href="https://datasette.io/">Datasette</a> (<a href="https://baseballdb.lawlesst.net">https://baseballdb.lawlesst.net</a>, aka baseballdb) of historical baseball data for a few years and the last year or so it has been hosted on Google Cloud Run. I thought I would share my hosting costs for 2020 as a point of reference for others who might be interested in running a Datasette but aren't sure how much it may cost.</p>
 
-The total hosting cost on Google Cloud Run for 2020 for the baseballdb was $51.31, or a monthly average of about $4.28 USD. The monthly bill did vary a fair amount from as high as $13 in May to as low as $2 in March...</description>
-       <pubDate>Sat, 16 Jan 21 00:00:00 EST</pubDate>
-       <guid isPermaLink="false">http://lawlesst.github.io/notebook/datasette-hosting.html</guid>
-       <link>http://lawlesst.github.io/notebook/datasette-hosting.html</link>
+<p>The total hosting cost on Google Cloud Run for 2020 for the baseballdb was $51.31, or a monthly average of about $4.28 USD. The monthly bill did vary a fair amount from as high as $13 in May to as low as $2 in March. Since I did no deployments during this time or updates to the site, I assume the variation in costs is related to the amount queries the Datasette was serving. I don't have a good sense of how many total queries per month this instance is serving since I'm not using Google Analytics or similar.</p>
+
+<p>Google does report that it is subtracting $49.28 in credits for the year but I don't expect those credits/promotions to expire anytime soon since my projected costs for 2021 is $59.</p>
+
+<p>This cost information is somewhat incomplete without knowing the number of queries served per month but it is a benchmark. The site is freely available and there's no attempt to limit its usage. In short, it costs about as much as a nice latte to run each month. For me, that's a low enough cost to keep it around for the few times a year I care to use it and for any utility others may be getting from it.</p>
+
+<p>Thanks again to <a href="https://simonwillison.net/">Simon Willison</a>  for building and maintaining Datasette and to the <a href="http://chadwick-bureau.com/">Chadwick Bureau</a> for maintaining, and making freely available, the Baseball Databank.</p>
+]]></content:encoded>
+       <pubDate>Sat, 16 Jan 2021 00:00:00 -0500</pubDate>
+       <guid isPermaLink="false">https://lawlesst.github.io/notebook/datasette-hosting.html</guid>
+       <link>https://lawlesst.github.io/notebook/datasette-hosting.html</link>
        <dc:creator><![CDATA[Ted Lawless]]></dc:creator>
     </item>
     
     <item>
-       <title>Connecting Python's RDFLib to AWS Neptune</title>
-       <description>I've written previously about using Python's RDFLib to connect to various triple stores. For a current project, I'm using Amazon Neptune as a triple store and the RDFLib SPARQLStore implemenation did not work out of the box. I thought I would share my solution.
+       <title>Connecting Python&#39;s RDFLib to AWS Neptune</title>
+       <description>I&#39;ve written previously about using Python&#39;s RDFLib to connect to various triple stores. For a current project, I&#39;m using Amazon Neptune as a triple store and the RDFLib SPARQLStore implemenation did not work out of the box. I thought I would share my solution. The problem...</description>
+       <content:encoded><![CDATA[<p>I've <a href="http://lawlesst.github.io/notebook/rdflib-stardog.html">written previously</a> about using <a href="https://github.com/RDFLib/rdflib">Python's RDFLib</a> to connect to various triple stores. For a current project, I'm using <a href="https://aws.amazon.com/neptune/">Amazon Neptune</a> as a triple store and the RDFLib <a href="https://rdflib.readthedocs.io/en/latest/apidocs/rdflib.plugins.stores.html#rdflib.plugins.stores.sparqlstore.SPARQLUpdateStore">SPARQLStore</a> implemenation did not work out of the box. I thought I would share my solution.</p>
 
-The problem
+<h3 id="the-problem">The problem</h3>
 
-Neptune returns ntriples by default and RDFLib, by default in version 4.2.2, is expecting CONSTRUCT queries to return RDF/XML...</description>
-       <pubDate>Fri, 15 Mar 19 00:00:00 EST</pubDate>
-       <guid isPermaLink="false">http://lawlesst.github.io/notebook/rdflib-neptune.html</guid>
-       <link>http://lawlesst.github.io/notebook/rdflib-neptune.html</link>
+<p>Neptune returns ntriples by default and RDFLib, by default in version 4.2.2, is expecting CONSTRUCT queries to return RDF/XML. The solution is to override RDFLib's SPARQLStore to explictly request RDF/XML from Neptune via HTTP content negotiation.</p>
+
+<p>Once this is in place, you can query and update Neptune via SPARQL with RDFLib the same way that you would other triple stores.</p>
+
+<h3 id="code">Code</h3>
+
+<p>If you are interested in working with Neptune using RDFLib, here's a "NeptuneStore" and "NeptuneUpdateStore" implementation that you can use.</p>
+
+<script src="https://gist.github.com/lawlesst/091e0f4b0103320cfffa55dbe1757fb6.js"></script>
+]]></content:encoded>
+       <pubDate>Fri, 15 Mar 2019 00:00:00 -0400</pubDate>
+       <guid isPermaLink="false">https://lawlesst.github.io/notebook/rdflib-neptune.html</guid>
+       <link>https://lawlesst.github.io/notebook/rdflib-neptune.html</link>
        <dc:creator><![CDATA[Ted Lawless]]></dc:creator>
     </item>
     
     <item>
        <title>Usable sample researcher profile data</title>
-       <description>I've published a small set of web harvesting scripts to fetch information about researchers and their activities from the NIH Intramural Research Program website.
+       <description>I&#39;ve published a small set of web harvesting scripts to fetch information about researchers and their activities from the NIH Intramural Research Program website. On various projects I&#39;ve been involved with, it has been difficult to acquire usable sample, or test data, about...</description>
+       <content:encoded><![CDATA[<p>I've published a small <a href="https://github.com/lawlesst/researcher-profile-data">set of web harvesting scripts</a> to fetch information about researchers and their activities from the <a href="https://irp.nih.gov/our-research/principal-investigators">NIH Intramural Research Program</a> website.</p>
 
-On various projects I've been involved with, it has been difficult to acquire usable sample, or test data, about researchers and their activities. You either need access to a HR system and a research information system (for the activities) or create mock data. Mock, or fake data, doesn't work well when you want to start integrating information across systems or develop tools to find new publications...</description>
-       <pubDate>Sat, 19 May 18 00:00:00 EST</pubDate>
-       <guid isPermaLink="false">http://lawlesst.github.io/notebook/researcher-profile-data.html</guid>
-       <link>http://lawlesst.github.io/notebook/researcher-profile-data.html</link>
+<p>On various projects I've been involved with, it has been difficult to acquire usable sample, or test data, about researchers and their activities. You either need access to a HR system and a research information system (for the activities) or create <a href="https://github.com/lawlesst/vivo-sample-data">mock data</a>. Mock, or fake data, doesn't work well when you want to start integrating information across systems or develop tools to find new publications. It's hard to build a publication harvesting tool without real author names and research interests.</p>
+
+<div class="center-wrapper">
+<div class="github-card" data-github="lawlesst/researcher-profile-data" data-width="400" data-height="" data-theme="default"></div>
+<script src="//cdn.jsdelivr.net/github-cards/latest/widget.js"></script>
+</div>
+
+<p>To that end, the <a href="https://github.com/lawlesst/researcher-profile-data">scripts</a> I've published crawl the <a href="https://irp.nih.gov/our-research/principal-investigators">NIH Intramural Research Program</a> website and pull out profile information for the thousand or so researchers that are members of the program, including a name, email, photo, short biography research interests, and the Pubmed IDs for selected publications.</p>
+
+<p>A second script harvests the organizational structure of the program. Both types of data are outputted to a simple JSON structure that then can be mapped to your destination system. Here is an example profile:</p>
+
+<div class="codehilite">
+<pre><span></span><code><span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://irp.nih.gov/pi/veronica-alvarez"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Veronica Alicia Alvarez, Ph.D."</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Veronica Alicia Alvarez, Ph.D."</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"first"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Veronica"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"last"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Alvarez"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"middle"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Alicia"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"honors"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Ph.D."</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"email"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xxx@mail.nih.gov"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Senior Investigator"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"position_title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Senior Investigator"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"photo"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://irp.nih.gov/sites/default/files/pi/0013626077.jpg"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"bio"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Dr. Alvarez earned a Ph.D. degree in Neuroscience in 1997 from University of Buenos Aires, Argentina. She trained as a postdoctoral fellow with Dr. John Williams at the Vollum Institute, OHSU from 1998 to 2001 studying the firing properties of locus coerulues neurons and its modulation by opioids. She then trained with Dr. Bernardo Sabatini at Harvard Medical School from 2001-2007 where she studied mechanisms of functional and morphological plasticity at glutamatergic synapses using electrophysiology and two-photon imaging. In 2008, she established an independent research program at NIAAA where she is investigator and acting chief of the Section on Neuronal Structure."</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"research_interests"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">        </span><span class="nt">"pmids"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="s2">"25547712"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"21743470"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"21289199"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"26080439"</span>
+<span class="w">        </span><span class="p">],</span>
+<span class="w">        </span><span class="nt">"website"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://youtu.be/N9aFVrLVa7A"</span>
+<span class="w">    </span><span class="p">}</span>
+</code></pre>
+</div>
+
+<p>All of the outputted information is about real, working researchers and therefore can be used for integrating with other sources of data to populate a system you are either building or evaluating, e.g. <a href="http://vivoweb.org">VIVO</a>.</p>
+
+<p>Please leave a comment here or open an issue on the Github repo if you have questions or comments.</p>
+]]></content:encoded>
+       <pubDate>Sat, 19 May 2018 00:00:00 -0400</pubDate>
+       <guid isPermaLink="false">https://lawlesst.github.io/notebook/researcher-profile-data.html</guid>
+       <link>https://lawlesst.github.io/notebook/researcher-profile-data.html</link>
        <dc:creator><![CDATA[Ted Lawless]]></dc:creator>
     </item>
     
     <item>
        <title>Exploring 10 years of the New Yorker Fiction Podcast with Wikidata</title>
-       <description>Note: The online Datasette that supported the sample queries below is no longer available. The raw data is at: https://github.com/lawlesst/new-yorker-fiction-podcast-data.
+       <description>Note: The online Datasette that supported the sample queries below is no longer available. The raw data is at: https://github.com/lawlesst/new-yorker-fiction-podcast-data. The New Yorker Fiction Podcast recently celebrated its ten year anniversary. For those of you not familiar...</description>
+       <content:encoded><![CDATA[<blockquote>
+  <p>Note: The online Datasette that supported the sample queries below is no longer available. The raw data is at: <a href="https://github.com/lawlesst/new-yorker-fiction-podcast-data">https://github.com/lawlesst/new-yorker-fiction-podcast-data</a>.</p>
+</blockquote>
 
+<p>The <a href="https://www.newyorker.com/podcast/fiction">New Yorker Fiction Podcast</a> recently celebrated its ten year anniversary. For those of you not familiar, this is a monthly podcast hosted by New Yorker fiction editor Deborah Treisman where a writer who has published a short story in the New Yorker selects a favorite story from the magazine's archive and reads and discusses it on the podcast with Treissman.<sup class="footnote-ref" id="fnref-1"><a href="#fn-1">1</a></sup></p>
 
-The New Yorker Fiction Podcast recently celebrated its ten year anniversary. For those of you not familiar, this is a monthly podcast hosted by New Yorker fiction editor Deborah Treisman where a writer who has published a short story in the New Yorker selects a favorite story from the magazine's archive and reads and discusses it on the podcast with Treissman.1
+<p>I've been a regular listener to the podcast since it started in 2007 and thought it would be fun to look a little deeper at who has been invited to read and what authors they selected to read and discuss.</p>
 
-I've been a regular listener to the podcast since it started in 2007 and thought it would be fun to look a little deeper at who has been invited to read and what authors they selected to read and discuss.
+<p>The New Yorker posts all episodes of the Fiction podcast on their website in nice clean, browseable HTML pages. I wrote a <a href="https://github.com/lawlesst/new-yorker-fiction-podcast-data/blob/master/scripts/harvest.py">Python script</a> to step through the pages and pull out the basic details about each episode:</p>
 
-The New Yorker posts all episodes of the Fiction podcast on their website in nice clean, browseable HTML pages...</description>
-       <pubDate>Tue, 06 Feb 18 00:00:00 EST</pubDate>
-       <guid isPermaLink="false">http://lawlesst.github.io/notebook/nyer-fiction.html</guid>
-       <link>http://lawlesst.github.io/notebook/nyer-fiction.html</link>
+<ul>
+<li>title</li>
+<li>url</li>
+<li>summary</li>
+<li>date published</li>
+<li>writer</li>
+<li>reader</li>
+</ul>
+
+<p>The reader and the writer for each story is embedded in the title so a bit of text processing was required to cleanly identify each reader and writer. I also had to manually reconcile a few episodes that didn't follow the same pattern as the others.</p>
+
+<p>All code used here and harvested data is available on <a href="https://github.com/lawlesst/new-yorker-fiction-podcast-data">Github</a>.</p>
+
+<h2 id="matching-to-wikidata">Matching to Wikidata</h2>
+
+<p>I then took each of the writers and readers and <a href="https://github.com/lawlesst/new-yorker-fiction-podcast-data/blob/master/scripts/wd_details.py">matched</a> them to Wikidata using the <a href="https://www.wikidata.org/w/api.php?action=help&modules=wbsearchentities">searchentities API</a>.</p>
+
+<p>With the Wikidata ID, I'm able to retrieve many attributes each reader and writer by querying the Wikidata <a href="https://query.wikidata.org/">SPARQL endpoint</a>, such as gender, date of birth, awards received, Library of Congress identifier, etc.</p>
+
+<h2 id="publishing-with-datasette">Publishing with Datasette</h2>
+
+<p>I saved this harvested data to two CSV files - <code>episodes.csv</code> and <code>people.csv</code> - and then built a sqlite database to publish with <a href="https://github.com/simonw/datasette">Datasette</a> using the built-in integration with <a href="https://zeit.co/now">Zeit Now</a>. This data is available at <a href="https://nyerfp-demo-datasette.now.sh/">nyerfp-demo-datasette.now.sh</a></p>
+
+<h2 id="results">Results</h2>
+
+<p>Now we can use Datasette and SQL to take a deeper look at who has participated in the podcast over the years.</p>
+
+<ul>
+<li><p><a href="https://nyerfp-demo-datasette.now.sh/nyer-fiction-podcast-27cb333?sql=select+distinct+wid%2C+personLabel%2C+siteLink+%0D%0Afrom+people%0D%0Aorder+by+personLabel%3B+">167 distinct people</a> have been either readers or writers on the podcast over <a href="https://nyerfp-demo-datasette.now.sh/nyer-fiction-podcast-27cb333?sql=select+*+from+episodes%0D%0Aorder+by+date_published%3B">129 episodes</a>.</p></li>
+<li><p><a href="https://nyerfp-demo-datasette.now.sh/nyer-fiction-podcast-27cb333?sql=select+genderLabel%2C+count%28distinct+wid%29+%0D%0Afrom+people%0D%0Agroup+by+genderLabel+%3B">62 women and 105 men</a> have either read or written a featured story.</p></li>
+<li><p>The late <a href="https://en.wikipedia.org/wiki/Donald_Barthelme">Donald Barthelme</a> has had the <a href="https://nyerfp-demo-datasette.now.sh/nyer-fiction-podcast-27cb333?sql=select+wid%2C+personLabel%2C+count%28distinct+e1.id%29+as+reader%2C+count%28distinct+e2.id%29+as+writer%2C+%28count%28distinct+e1.id%29+%2B+count%28distinct+e2.id%29%29+as+total%0D%0Afrom+people+p%0D%0Aleft+join+episodes+e1+on+p.wid%3De1.reader_wikidata+%0D%0Aleft+join+episodes+e2+on+p.wid%3De2.writer_wikidata+%0D%0Agroup+by+wid%0D%0Aorder+by+total+desc%3B">most appearances</a> on the podcast with five of his stories being read. This also makes him the most featured writer.</p></li>
+<li><p><a href="https://en.wikipedia.org/wiki/Junot_D%C3%ADaz">Junot Diaz</a> has read three stories, which tops the readers.</p></li>
+<li><p><a href="https://nyerfp-demo-datasette.now.sh/nyer-fiction-podcast-27cb333?sql=with+p+as+%28%0D%0A++select+wid%2C+personLabel%2C+count%28distinct+e1.id%29+as+reader%2C+count%28distinct+e2.id%29+as+writer%2C+%28count%28distinct+e1.id%29+%2B+count%28distinct+e2.id%29%29+as+total%2C+siteLink%0D%0Afrom+people+p%0D%0Aleft+join+episodes+e1+on+p.wid%3De1.reader_wikidata+%0D%0Aleft+join+episodes+e2+on+p.wid%3De2.writer_wikidata+%0D%0Agroup+by+wid%0D%0A%29%0D%0Aselect+*%0D%0Afrom+p%0D%0Awhere+reader+%3E+0+and+writer+%3E+0+%0D%0Aorder+by+total+desc%3B">20 writers</a> have both read a story and were the author of a featured story.</p></li>
+<li><p><a href="https://nyerfp-demo-datasette.now.sh/nyer-fiction-podcast-432e4ea?sql=select+distinct+wid%2C+personLabel%2C+siteLink%0D%0Afrom+people%0D%0Awhere+macGeniusGrant%3D1%0D%0Aorder+by+personLabel%3B">13 writers</a> that have appeared or been featured on the podcast have also received a <a href="https://en.wikipedia.org/wiki/MacArthur_Fellows_Program">MacArthur Genius Grant</a>.</p></li>
+<li><p><a href="https://en.wikipedia.org/wiki/T%C3%A9a_Obreht">Téa Obreht</a> is the <a href="https://nyerfp-demo-datasette.now.sh/nyer-fiction-podcast-27cb333?sql=select+wid%2C+personLabel%2C+strftime%28%27%25Y-%25m-%25d%27%2C+birth%29+as+birthYear%2C+siteLink%0D%0Afrom+people+%0D%0Aorder+by+birthYear+desc+%3B">youngest writer</a> to appear on the podcast - born in 1985 - when she read Stephanie Vaughn's story on the <a href="https://www.newyorker.com/podcast/fiction/tea-obreht-reads-stephanie-vaughn">12/16/11 episode</a>.</p></li>
+<li><p><a href="https://en.wikipedia.org/wiki/Bruno_Schulz">Bruno Schulz</a> is the oldest writer to have been featured on the podcast, born 1892. <a href="https://en.wikipedia.org/wiki/Nicole_Krauss">Nicole Krauss</a> read his story on the <a href="https://www.newyorker.com/podcast/fiction/nicole-krauss-reads-bruno-schulz">2/17/12 episode</a>.</p></li>
+</ul>
+
+<p>Use the Datasette instance at <a href="https://nyerfp-demo-datasette.now.sh/">nyerfp-demo-datasette.now.sh</a> to ask your own questions.</p>
+
+<h2 id="summarynotes">Summary/notes</h2>
+
+<p>Some notes on the data harvesting and processing:</p>
+
+<p>The New Yorker data was straightforward to harvest from their website since the pages are well structured and all episodes are published. However, the information about each episode is rather sparse. For instance, the reader and writer of the story aren't fielded but described in a sentence, albeit one structured similarly across episodes. I also didn't attempt to pull out the name of the story read, which does seem to be in the description for most stories, so that could be an improvement.</p>
+
+<p>On the Wikidata side, the full name of the author and looking for "writer/author/novelist" in the description string was enough to resolve the reader and writer strings to a Wikidata ID. In three cases, the writer didn't have a Wikidata profile so I simply created pages for these people. As for querying Wikidata via the SPARQL endpoint, I find the provided <a href="https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/queries/examples">examples</a> to be excellent and used those to fetch the relevant properties.</p>
+
+<p>There may be errors in how the readers and writers were matched to Wikidata or some problems with how the data was pulled. If you find something or have a question, leave a comment below.</p>
+
+<div class="footnotes">
+<hr />
+<ol>
+<li id="fn-1">
+<p>For those of you who are listeners to the podcast, I apologize for the hasty paraphrase of the show's intro.&#160;<a href="#fnref-1" class="footnoteBackLink" title="Jump back to footnote 1 in the text.">&#8617;</a></p>
+</li>
+</ol>
+</div>
+]]></content:encoded>
+       <pubDate>Tue, 06 Feb 2018 00:00:00 -0500</pubDate>
+       <guid isPermaLink="false">https://lawlesst.github.io/notebook/nyer-fiction.html</guid>
+       <link>https://lawlesst.github.io/notebook/nyer-fiction.html</link>
        <dc:creator><![CDATA[Ted Lawless]]></dc:creator>
     </item>
     
     <item>
        <title>Now Publishing Complete Lahman Baseball Database with Datasette</title>
-       <description>Summary: The Datasette API available at https://baseballdb.lawlesst.net now contains the full Lahman Baseball Database.
+       <description>Summary: The Datasette API available at https://baseballdb.lawlesst.net now contains the full Lahman Baseball Database. In a previous post, I described how I&#39;m using Datasette to publish a subset of the Lahman Baseball Database. At that time, I only published three of the 27...</description>
+       <content:encoded><![CDATA[<blockquote>
+  <p>Summary: The <a href="https://simonwillison.net/2017/Nov/13/datasette/">Datasette</a> API available at <a href="https://baseballdb.lawlesst.net">https://baseballdb.lawlesst.net</a> now contains the full <a href="http://www.seanlahman.com/baseball-archive/statistics/">Lahman Baseball Database</a>.</p>
+</blockquote>
 
+<p>In a <a href="http://lawlesst.github.io/notebook/baseball-datasette.html">previous post</a>, I described how I'm using <a href="https://simonwillison.net/2017/Nov/13/datasette/">Datasette</a> to publish a subset of the Lahman Baseball Database. At that time, I only published three of the 27 tables available in the database. I've since expanded that Datasette API to include the complete Baseball Database.</p>
 
-In a previous post, I described how I'm using Datasette to publish a subset of the Lahman Baseball Database. At that time, I only published three of the 27 tables available in the database. I've since expanded that Datasette API to include the complete Baseball Database.
+<p>The process for this was quite straightforward. I ran the MySQL dump Lahman helpfully <a href="http://www.seanlahman.com/baseball-archive/statistics/">provides</a> through this <a href="https://github.com/dumblob/mysql2sqlite/blob/master/mysql2sqlite">mysql2sqlite</a> tool to provide an import file for sqlite. Importing into sqlite for publishing with Datasette was as simple as:</p>
 
-The process for this was quite straightforward...</description>
-       <pubDate>Sun, 03 Dec 17 00:00:00 EST</pubDate>
-       <guid isPermaLink="false">http://lawlesst.github.io/notebook/baseball-datasette-full.html</guid>
-       <link>http://lawlesst.github.io/notebook/baseball-datasette-full.html</link>
+<pre><code>$ ./mysql2sqlite lahman2016.sql | sqlite3 baseball.db
+</code></pre>
+
+<p>The complete sqlite version of the Lahman database is 31 megabytes.</p>
+
+<h3 id="querying">Querying</h3>
+
+<p>With the full database now loaded, there are many more interesting queries that can be run. Including:</p>
+
+<ul>
+<li>Who played the most games at 2B in MLB history? <a href="https://baseballdb.lawlesst.net/baseball-5b7556e?sql=select+F.playerID%2C+M.nameFirst+%7C%7C+%27+%27+%7C%7C++M.nameLast+as+name+%2C+sum%28F.G%29+as+games%0D%0Afrom+Fielding+F%0D%0Ajoin+Master+M+using+%28playerID%29%0D%0Awhere+F.POS%3D%222B%22%0D%0Agroup+by+F.playerID%0D%0AORDER+BY+games+desc+%0D%0ALIMIT+100%3B+">Answer</a></li>
+<li>In what park has the most MLB games been played? <a href="https://baseballdb.lawlesst.net/baseball-5b7556e?sql=select+H.%22park.key%22%2C+%22park.name%22%2C+city%2C+state%2C+sum%28games%29+as+games%0D%0Afrom+HomeGames+H%0D%0Ajoin+Parks+P+using+%28%22park.key%22%29%0D%0Agroup+by+H.%22park.key%22+%0D%0Aorder+by+games+desc%0D%0Alimit+100%3B">Answer</a></li>
+<li>Which players who made their debut in the 1950 season or later committed they most errors? <a href="https://baseballdb.lawlesst.net/baseball-5b7556e?sql=select+playerID%2C+nameFirst%2C+nameLast%2C+sum%28E%29+as+errors%2C+debut%2C+finalgame%0D%0Afrom+Fielding+F%0D%0Ajoin+Master+M+using+%28playerID%29%0D%0Awhere+debut+%3E+date%28%271950-01-01%27%29%0D%0Agroup+by+playerID%0D%0Aorder+by+errors+desc%0D%0Alimit+100+%3B">Answer</a></li>
+</ul>
+
+<p>Happy querying. If you are using this in a project or interested in learning more, leave a comment below or <a href="https://www.linkedin.com/in/ted-lawless-bb30b65/">contact me</a> directly.</p>
+]]></content:encoded>
+       <pubDate>Sun, 03 Dec 2017 00:00:00 -0500</pubDate>
+       <guid isPermaLink="false">https://lawlesst.github.io/notebook/baseball-datasette-full.html</guid>
+       <link>https://lawlesst.github.io/notebook/baseball-datasette-full.html</link>
        <dc:creator><![CDATA[Ted Lawless]]></dc:creator>
     </item>
     

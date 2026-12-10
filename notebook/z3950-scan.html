@@ -1,28 +1,33 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Using Z39.50 to produce a Stack View.</title>
   
-  <link rel="stylesheet" href="/static/simple.min.css">
+  <link rel="alternate" type="application/rss+xml" title="Ted Lawless" href="/feed.rss">
   <link rel="stylesheet" href="/static/styles.css">
   
 </head><body>
-  <header>
-    <h1>Ted Lawless</h1>
-    <nav>
+  <div class="container">
+    <header class="site-header">
+      <a class="site-title" href="/">Ted Lawless</a>
+      <nav aria-label="Primary">
+        <a href="/">home</a>
+        <a href="/about.html">about</a>
+        <a href="/archives.html">archive</a>
+        <a href="/feed.rss">rss</a>
+      </nav>
+    </header>
 
-      <a  href="/">home</a>
-      <a 
-        href="/about.html">about</a>
-      <a  href="/archives.html">archive</a>
-    </nav>
+    <main>
+      
+<article class="post">
+  <header class="post-header">
+    <h1 class="title">Using Z39.50 to produce a Stack View.</h1>
+    <time class="post-date" datetime="02-08-13">02-08-13</time>
   </header>
-  <main>
-    
-
-<h1 class="title">Using Z39.50 to produce a Stack View.</h3>
-  <date>02-08-13</date>
   <div id="post-contents">
     <p>The <a href="http://librarylab.law.harvard.edu/">Harvard Library Innovation Lab</a> has developed a library browsing tool called <a href="http://librarylab.law.harvard.edu/blog/stack-view/">Stack View</a>.  It provides a way to virtual browse through a collection of items from a library.</p>
 
@@ -749,19 +754,17 @@
 <p>To fully integrate this into a website, you will need to run a basic web service that can lookup the call number for a given title, scan for nearby items, and then return the metadata for those items in a <a href="http://librarylab.law.harvard.edu/projects/stackview/demo/documentation.html">Stack View compliant JSON format</a>.  I have posted <a href="https://gist.github.com/lawlesst/4722068">code</a> for a simple Python and <a href="http://flask.pocoo.org/">Flask</a> app on <a href="https://gist.github.com/lawlesst/4722068">Github</a> that implements Stack View.  This code is in use on an internal website and seems to be working fine but hasn't been fully implemented yet.  So please use it as a reference rather than something that can be installed and used right away.</p>
 
   </div>
+</article>
 
-  
-  </main>
+    </main>
 
-
-  <footer>
-    <a href="/about.html">Ted Lawless</a>, 2026. <span class="last-updated">Last
-      updated: 12-10-2026 17:41. </span>
-  </footer>
+    <footer class="site-footer">
+      <span><a href="/about.html">Ted Lawless</a>, 2026.</span>
+      <span class="last-updated">Last updated: 12-10-2026 17:48.</span>
+    </footer>
   </div>
 
   
-
 </body>
 
 </html>

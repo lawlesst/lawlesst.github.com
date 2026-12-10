@@ -1,28 +1,33 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Querying Wikidata to Identify Globally Famous Baseball Players</title>
   
-  <link rel="stylesheet" href="/static/simple.min.css">
+  <link rel="alternate" type="application/rss+xml" title="Ted Lawless" href="/feed.rss">
   <link rel="stylesheet" href="/static/styles.css">
   
 </head><body>
-  <header>
-    <h1>Ted Lawless</h1>
-    <nav>
+  <div class="container">
+    <header class="site-header">
+      <a class="site-title" href="/">Ted Lawless</a>
+      <nav aria-label="Primary">
+        <a href="/">home</a>
+        <a href="/about.html">about</a>
+        <a href="/archives.html">archive</a>
+        <a href="/feed.rss">rss</a>
+      </nav>
+    </header>
 
-      <a  href="/">home</a>
-      <a 
-        href="/about.html">about</a>
-      <a  href="/archives.html">archive</a>
-    </nav>
+    <main>
+      
+<article class="post">
+  <header class="post-header">
+    <h1 class="title">Querying Wikidata to Identify Globally Famous Baseball Players</h1>
+    <time class="post-date" datetime="10-18-16">10-18-16</time>
   </header>
-  <main>
-    
-
-<h1 class="title">Querying Wikidata to Identify Globally Famous Baseball Players</h3>
-  <date>10-18-16</date>
   <div id="post-contents">
     <p>Earlier this year I had the pleasure of attending a lecture by <a href="https://www.media.mit.edu/people/hidalgo">Cesar Hidalgo</a> of MIT's Media Lab. One of the projects Hidalgo discussed was <a href="http://pantheon.media.mit.edu/t">Pantheon</a>. Pantheon is a website and dataset that ranks "globally famous individuals" based on a metric the team created called the Historical Popularity Index (HPI). A key component of HPI is the number of Wikipedia pages an individual has in in various languages. For a complete description of the project, see:</p>
 
@@ -103,19 +108,17 @@
 <p>The main takeaway for me is that using Wikidata and SPARQL, and the methods from the Pantheon project, we can relatively quickly explore global fame for groups people we are interested in. Using identifiers stored in Wikidata, we can join information from the Wikidata knowledge base with external, domain specific, sets of data that can allow us to dig deeper.</p>
 
   </div>
+</article>
 
-  
-  </main>
+    </main>
 
-
-  <footer>
-    <a href="/about.html">Ted Lawless</a>, 2026. <span class="last-updated">Last
-      updated: 12-10-2026 17:41. </span>
-  </footer>
+    <footer class="site-footer">
+      <span><a href="/about.html">Ted Lawless</a>, 2026.</span>
+      <span class="last-updated">Last updated: 12-10-2026 17:48.</span>
+    </footer>
   </div>
 
   
-
 </body>
 
 </html>
