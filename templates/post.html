@@ -7,6 +7,9 @@
     <time class="post-date" datetime="{{ date }}">{{ date }}</time>
   </header>
   <div id="post-contents">
+    {% if ai_disclosure %}
+    <p class="note">Note: See the <a href="#ai-disclosure">AI disclosure</a> below.</p>
+    {% endif %}
     {{ text|safe }}
   </div>
 </article>

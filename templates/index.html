@@ -13,7 +13,7 @@
   <ul class="post-list">
     {% for post in recent_posts %}
     <li>
-      <time datetime="{{ post.date }}">{{ post.date }}</time>
+      <time datetime="{{ post.date_obj.strftime('%Y-%m-%d') }}">{{ post.date_obj.strftime('%Y-%m-%d') }}</time>
       <a href="{{ url_for('post', slug=post.slug) }}">{{ post.title }}</a>
     </li>
     {% endfor %}

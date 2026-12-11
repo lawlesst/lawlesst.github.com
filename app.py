@@ -47,7 +47,22 @@ def read_post(path):
         title = next(inf).split(":", 1)[1].strip()
         date = next(inf).split(":", 1)[1].strip()
         slug = next(inf).split(":", 1)[1].strip()
-        text = inf.read()
+        ai_disclosure = False
+        body_lines = []
+        in_header = True
+        for line in inf:
+            if in_header:
+                stripped = line.strip()
+                if not stripped:
+                    in_header = False
+                    continue
+                if stripped.lower().startswith("ai:"):
+                    val = stripped.split(":", 1)[1].strip().lower()
+                    ai_disclosure = val in {"true", "yes", "1"}
+                    continue
+                in_header = False
+            body_lines.append(line)
+        text = "".join(body_lines)
         # Use custom --include= command for embedding python.
         for line in text.split("\n"):
             if line.startswith("--include="):
@@ -65,6 +80,7 @@ def read_post(path):
         "slug": slug,
         "date": date,
         "date_obj": dateparser.parse(date),
+        "ai_disclosure": ai_disclosure,
         "html": html,
     }
 
@@ -82,7 +98,7 @@ def index_posts():
 @app.context_processor
 def inject_datestamp():
     now = datetime.now()
-    return dict(now=now.strftime("%m-%d-%Y %H:%M"), current_year=now.year)
+    return dict(now=now.strftime("%Y-%m-%d %H:%M"), current_year=now.year)
 
 
 @app.route("/")
@@ -101,7 +117,13 @@ def archive():
 @app.route("/notebook/<slug>.html")
 def post(slug):
     post = read_post(os.path.join(posts_dir, f"{slug}.md"))
-    return render_template("post.html", title=post["title"], date=post["date"], text=post["html"])
+    return render_template(
+        "post.html",
+        title=post["title"],
+        date=post["date_obj"].strftime("%Y-%m-%d"),
+        ai_disclosure=post["ai_disclosure"],
+        text=post["html"],
+    )
 
 
 @app.route("/<slug>.html")
