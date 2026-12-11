@@ -1,6 +1,6 @@
 # lawlesst.github.io
 
-Source repository for my personal site and work notebook ([lawlesst.github.io](https://lawlesst.github.io/)).
+Source repository for my personal site and work notebook ([lawlesst.github.io](https://lawlesst.github.io/)), started in April 2012.
 
 ## Stack & Structure
 
