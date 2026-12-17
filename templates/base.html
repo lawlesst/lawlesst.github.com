@@ -17,7 +17,7 @@
 
 {%- set current_path = request.path -%}
 {%- set index = url_for('index') -%}
-{%- set archive = url_for('archive') -%}
+{%- set notebook_url = url_for('notebook') -%}
 {%- set about = url_for('page', slug='about') -%}
 
 <body>
@@ -27,8 +27,14 @@
       <nav aria-label="Primary">
         <a {% if current_path==index %}aria-current="page" {% endif %}href="{{ url_for('index') }}">home</a>
         <a {% if current_path==about %}aria-current="page" {% endif %}href="{{ url_for('page', slug='about') }}">about</a>
-        <a {% if current_path==archive %}aria-current="page" {% endif %}href="{{ url_for('archive') }}">archive</a>
-        <a href="{{ url_for('rss') }}">rss</a>
+        <a {% if current_path==notebook_url or current_path.startswith('/notebook/') %}aria-current="page" {% endif %}href="{{ url_for('notebook') }}">notebook</a>
+        <a class="rss-link" href="{{ url_for('rss') }}" aria-label="RSS feed">
+          <svg class="rss-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="currentColor">
+            <circle cx="3" cy="13" r="1.75"/>
+            <path d="M2 7.5a6.5 6.5 0 0 1 6.5 6.5h2A8.5 8.5 0 0 0 2 5.5v2zm0-4A10.5 10.5 0 0 1 12.5 14h2A12.5 12.5 0 0 0 2 1.5v2z"/>
+          </svg>
+          <span>rss</span>
+        </a>
       </nav>
     </header>
 
@@ -43,6 +49,23 @@
     </footer>
   </div>
 
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" hidden>↑ top</button>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("back-to-top");
+      if (!btn) return;
+      function toggle() {
+        btn.hidden = window.scrollY <= 300;
+      }
+      window.addEventListener("scroll", toggle, { passive: true });
+      toggle();
+      btn.addEventListener("click", function () {
+        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      });
+    })();
+  </script>
   {% block script %}{% endblock %}
 </body>
 
