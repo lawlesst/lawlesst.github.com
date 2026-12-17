@@ -1,6 +1,7 @@
 Title: Reading and writing RDF for VIVO with RDFAlchemy
 Date:2013-01-02
 Slug:vivo-rdfalchemy
+Tags: code, rdf, library
 
 >Note: This post is most likely out of date. Code samples are unlikely to still work. Please use only as background/reference.
 

@@ -1,6 +1,7 @@
 Title:Exploring 10 years of the New Yorker Fiction Podcast with Wikidata
 Date:02-06-18
 Slug:nyer-fiction
+Tags: rdf, data, podcasts
 
 >Note: The online Datasette that supported the sample queries below is no longer available. The raw data is at: [https://github.com/lawlesst/new-yorker-fiction-podcast-data](https://github.com/lawlesst/new-yorker-fiction-podcast-data).
 

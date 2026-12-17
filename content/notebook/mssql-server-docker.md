@@ -1,6 +1,7 @@
 Title:Fix the docs - SQL Server and Docker on a Mac
 Date:01-07-22
 Slug:mssql-server-docker
+Tags: code, data
 
 I recently setup Microsoft SQL Server on a Macbook and found a simple error in Microsoft's documentation. Since I didn't quickly find an answer in the normal places (Google -> Stack Overflow), I thought I would post it here in case it saves someone a few minutes. 
 

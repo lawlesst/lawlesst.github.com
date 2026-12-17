@@ -1,6 +1,7 @@
 Title:Now Publishing Complete Lahman Baseball Database with Datasette
 Date:12-03-17
 Slug:baseball-datasette-full
+Tags: baseball, data
 
 >Summary: The [Datasette](https://simonwillison.net/2017/Nov/13/datasette/) API available at [https://baseballdb.lawlesst.net](https://baseballdb.lawlesst.net) now contains the full [Lahman Baseball Database](http://www.seanlahman.com/baseball-archive/statistics/).
 

@@ -1,6 +1,7 @@
 Title:Usable sample researcher profile data
 Date:05-19-18
 Slug:researcher-profile-data
+Tags: rdf, data
 
 I've published a small [set of web harvesting scripts](https://github.com/lawlesst/researcher-profile-data) to fetch information about researchers and their activities from the [NIH Intramural Research Program](https://irp.nih.gov/our-research/principal-investigators) website.
 

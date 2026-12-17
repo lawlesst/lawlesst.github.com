@@ -1,6 +1,7 @@
 Title:Connecting Python's RDFLib to AWS Neptune
 Date:03-15-19
 Slug:rdflib-neptune
+Tags: code, rdf
 
 I've [written previously](http://lawlesst.github.io/notebook/rdflib-stardog.html) about using [Python's RDFLib](https://github.com/RDFLib/rdflib) to connect to various triple stores. For a current project, I'm using [Amazon Neptune](https://aws.amazon.com/neptune/) as a triple store and the RDFLib [SPARQLStore](https://rdflib.readthedocs.io/en/latest/apidocs/rdflib.plugins.stores.html#rdflib.plugins.stores.sparqlstore.SPARQLUpdateStore) implemenation did not work out of the box. I thought I would share my solution.
 

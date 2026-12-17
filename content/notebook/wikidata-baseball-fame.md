@@ -1,6 +1,7 @@
 Title:Querying Wikidata to Identify Globally Famous Baseball Players
 Date:10-18-16
 Slug:wikidata-baseball-fame
+Tags: rdf, data, baseball
 
 Earlier this year I had the pleasure of attending a lecture by [Cesar Hidalgo](https://www.media.mit.edu/people/hidalgo) of MIT's Media Lab. One of the projects Hidalgo discussed was [Pantheon](http://pantheon.media.mit.edu/t). Pantheon is a website and dataset that ranks "globally famous individuals" based on a metric the team created called the Historical Popularity Index (HPI). A key component of HPI is the number of Wikipedia pages an individual has in in various languages. For a complete description of the project, see:
 

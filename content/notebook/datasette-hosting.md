@@ -1,6 +1,7 @@
 Title:Datasette hosting costs
 Date:1-16-21
 Slug:datasette-hosting
+Tags: code, data
 
 I've been hosting a [Datasette](https://datasette.io/) ([https://baseballdb.lawlesst.net](https://baseballdb.lawlesst.net), aka baseballdb) of historical baseball data for a few years and the last year or so it has been hosted on Google Cloud Run. I thought I would share my hosting costs for 2020 as a point of reference for others who might be interested in running a Datasette but aren't sure how much it may cost.
 

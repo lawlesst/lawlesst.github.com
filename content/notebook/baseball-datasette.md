@@ -1,6 +1,7 @@
 Title:Publishing the Lahman Baseball Database with Datasette
 Date:11-20-17
 Slug:baseball-datasette
+Tags: baseball, data
 
 >Summary: publishing the [Lahman Baseball Database](http://www.seanlahman.com/baseball-archive/statistics/) with [Datasette](https://simonwillison.net/2017/Nov/13/datasette/). API available at [https://baseballdb.lawlesst.net](https://baseballdb.lawlesst.net).
 

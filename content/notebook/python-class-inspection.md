@@ -1,6 +1,7 @@
 Title:Importing Python code by file reference and inspecting classes
 Date:08-18-2023
 Slug:python-class-inspection
+Tags: code
 
 I recently had a use case for importing Python code by reference to its full file path, inspecting each class found within the source, and performing a task if a particular attribute was found. This was for a command-line interface (CLI) and I wanted the script to be run like the following:
 

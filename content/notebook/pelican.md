@@ -1,6 +1,7 @@
 Title: Using Pelican for a Github personal page
 Date: 11-16-2014
 Slug: pelican
+Tags: code
 Summary: Notes on converting this Github user page based site to [Pelican](http://blog.getpelican.com/), a Python based static site generator.
 
 I've been using my [Github user page](https://help.github.com/articles/user-organization-and-project-pages/#user--organization-pages) as a convenient way to publish [notes](../archives.html) about my [work](http://directory.brown.edu/uuid/2403c0a2-624f-a442-ee47-312376b77e3b). I choose GH personal pages over a service like Blogger or Wordpress because combining it with [Disqus](https://disqus.com/) for comments, allows for a lot of flexibility in how you write and arrange your content.

@@ -1,6 +1,8 @@
 Title:Projects
 Slug:projects
 
+Archive of past work and projects.
+
 <hr/>
 
 ## Digital Science
@@ -20,7 +22,7 @@ Brief list of technologies and activities involved in this role:
 <hr/>
 
 ## JSTOR Labs
-Lead developer on a new text analytics platform. Responsible for all aspects of technical development from metadata schema design to front-end development. All technical are build using cloud platforms from Amazon Web Services.
+Lead developer on a new text analytics platform. Responsible for all aspects of technical development from metadata schema design to front-end development. Built on Amazon Web Services.
 
 A pilot version of the tool is available at [https://tdm-pilot.org/](https://tdm-pilot.org/) and tutorial Jupyter Notebooks that leverage the platform are available at [https://github.com/ithaka/tdm-notebooks](https://github.com/ithaka/tdm-notebooks).
 
@@ -94,7 +96,7 @@ Customized and implemented the open-source [library search](http://library.brown
 
 Ingested metadata and raw images for ancient Qur’anic manuscripts into the Brown Digital Repository.  Wrote scripts to create derivative images for access copies.  Worked with curator and metadata specialists to index MODS metadata in Apache Solr for [public search and browsing](http://library.brown.edu/cds/projects/quran) via a Django web application.  Implemented a sitemap to maximize the collection’s presence in search engines.
 
-###Library accessions and cataloging statistical reporting database
+### Library accessions and cataloging statistical reporting database
 
 Worked with library departmental managers to develop a staff database to track accessions and cataloging activity in the library collections.  Coded custom logic for parsing MARC records and tabulating various statistical counts.  Developed ILS export routines to update the statistical database daily.  Implemented charts and CSV downloads of data to assist staff with analysis.
 

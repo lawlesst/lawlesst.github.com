@@ -1,6 +1,7 @@
 Title:Creating Spotify Playlists via the Spotify API
 Date:08-20-2023
 Slug:spotify-playlists
+Tags: code, music
 
 I've recently pushed [code](https://github.com/lawlesst/spotify-playlists) to Github for a little hobby project I've been working. There are public radio music shows that I enjoy but am often not able to listen to because they are aired at a time that I'm busy. It's more convenient to listen on demand. I also spend most of my listening time in the Spotify app so I would rather listen there even if the show offers a feed from their site, and many don't. 
 

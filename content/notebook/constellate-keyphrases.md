@@ -1,6 +1,7 @@
 Title:Automatically extracting keyphrases from text
 Date:7-19-21
 Slug:constellate-keyphrases
+Tags: code, data
 
 
 I've [posted an explainer/guide](https://constellate.org/docs/what-is-a-constellate-keyphrase) to how we are automatically extracting keyphrases for [Constellate](https://constellate.org), a new text analytics service from JSTOR and Portico.

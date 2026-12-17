@@ -1,6 +1,7 @@
 Title: Select2 for RDF editing interfaces
 Date: 11-16-2014
 Slug: select2-rdf
+Tags: code, rdf
 Summary: A description and example of using [Select2](http://ivaynberg.github.io/select2/) to build an editing interface for RDF data.  Sample HTML and JavaScript is included that relates skos:Concepts from the [assignFAST](http://oclc.org/developer/develop/web-services/fast-api/assign-fast.en.html) webservice provided by [OCLC](http://www.oclc.org/data.en.html) to local researcher URIs.  
 
 ###Overview

@@ -1,6 +1,8 @@
 Title:Presentations and workshops
 Slug:presentations
 
+Past conference presentations and workshops (2012-2016).
+
 <hr/>
 
 "[Web of Science Data Integration](http://cns.iu.edu/docs/research/workshops/161114/161114-Lawless.pdf)". [Web of Science as a Research Dataset Workshop](http://cns.iu.edu/workshops/event/161114.html). November, 2016. Bloomington, IN.
@@ -13,7 +15,7 @@ Slug:presentations
 
 "[Deploying VIVO as a Static Site](https://figshare.com/articles/VIVO_as_Static_Site_Slides/3811407)". VIVO Conference. August, 2016. Denver, CO.
 
-"[What Does A Metadata Professional Need to Know?](https://www.slideshare.net/BaltimoreNISO/lawless3jun15) ". [NISO Virtual Conference, BIBFRAME & Real World Applications of Linked Bibliographic Data](https://www.niso.org/events/2016/06/bibframe-real-world-applications-linked-bibliographic-data). June, 2016.
+"[What Does A Metadata Professional Need to Know?](https://www.slideshare.net/BaltimoreNISO/lawless3jun15)". [NISO Virtual Conference, BIBFRAME & Real World Applications of Linked Bibliographic Data](https://www.niso.org/events/2016/06/bibframe-real-world-applications-linked-bibliographic-data). June, 2016.
 
 "[Build Your Own Identity Hub](https://github.com/lawlesst/c4l16-idhub)". [Code4Lib](http://2016.code4lib.org/Build-your-own-identity-hub). March, 2016. Philadelphia, PA.
 

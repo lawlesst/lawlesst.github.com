@@ -1,6 +1,7 @@
 Title:Django, Heroku, and the 360Link API
 Date:09-11-12
 Slug:heroku360link
+Tags: code, library
 
 > This post describes a [demo application](http://damp-tor-3124.herokuapp.com/) that serves as a front-end to the [360Link OpenURL resolver](http://www.serialssolutions.com/en/services/360-link)
 from Serials Solutions.  The code is available on [Github](https://github.com/lawlesst/dj360link) and the application is running on Heroku.    

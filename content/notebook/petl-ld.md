@@ -1,6 +1,7 @@
 Title:Python ETL and JSON-LD
 Date:12-05-15
 Slug:petl-ld
+Tags: code, rdf
 
 I've written an [extension](https://github.com/lawlesst/petl-ld) to [petl](https://petl.readthedocs.org/en/latest/), a Python ETL library, that applies JSON-LD contexts to data tables for transformation into RDF.
 

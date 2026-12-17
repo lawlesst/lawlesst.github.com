@@ -2,6 +2,7 @@ Title:Fact-checking Spotify Wrapped 2026: the case of John Prine
 Date:12-10-26
 Slug:wrapped-26
 AI:true
+Tags: music, data
 
 Like many people across the world this week, I was pleased to browse through my 2026 Spotify Wrapped list. However, this year it was met with more surprise than in past years. I assumed there was an error. My third most frequent artist was a surprise. It must have been an error. Does Spotify count skips? No, a track is only counted after 30 seconds of listening. 
 

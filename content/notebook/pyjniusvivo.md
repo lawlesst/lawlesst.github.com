@@ -1,6 +1,7 @@
 Title:Using Python and Pyjnius to connect to Jena models
 Date:10-03-12
 Slug:pyjniusvivo
+Tags: code, rdf, library
 
 >Note: This post is quite old. Code samples are unlikely to still work. Please use only as background/reference.
 

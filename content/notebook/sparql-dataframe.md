@@ -1,6 +1,7 @@
 Title:SPARQL to Pandas Dataframes
 Date:10-26-17
 Slug:sparql-dataframe
+Tags: code, rdf, data
 
 >Update: See this [Python module](https://github.com/lawlesst/sparql-dataframe) for converting SPARQL query results into Pandas dataframes.
 
