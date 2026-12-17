@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SPARQL to Pandas Dataframes</title>
+  
+  <link rel="alternate" type="application/rss+xml" title="Ted Lawless" href="/feed.rss">
+  <link rel="stylesheet" href="/static/styles.css">
+  
+</head><body>
+  <div class="container">
+    <header class="site-header">
+      <a class="site-title" href="/">Ted Lawless</a>
+      <nav aria-label="Primary">
+        <a href="/">home</a>
+        <a href="/about.html">about</a>
+        <a aria-current="page" href="/notebook.html">notebook</a>
+        <a class="rss-link" href="/feed.rss" aria-label="RSS feed">
+          <svg class="rss-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="currentColor">
+            <circle cx="3" cy="13" r="1.75"/>
+            <path d="M2 7.5a6.5 6.5 0 0 1 6.5 6.5h2A8.5 8.5 0 0 0 2 5.5v2zm0-4A10.5 10.5 0 0 1 12.5 14h2A12.5 12.5 0 0 0 2 1.5v2z"/>
+          </svg>
+          <span>rss</span>
+        </a>
+      </nav>
+    </header>
+
+    <main>
+      
+<article class="post">
+  <header class="post-header">
+    <h1 class="title">SPARQL to Pandas Dataframes</h1>
+    <time class="post-date" datetime="2017-10-26">2017-10-26</time>
+    
+    <div class="post-tags">
+      
+      <a class="tag-chip" href="/notebook.html?tag=code">code</a>
+      
+      <a class="tag-chip" href="/notebook.html?tag=rdf">rdf</a>
+      
+      <a class="tag-chip" href="/notebook.html?tag=data">data</a>
+      
+    </div>
+    
+  </header>
+  <div id="post-contents">
+    
+    <blockquote>
+  <p>Update: See this <a href="https://github.com/lawlesst/sparql-dataframe">Python module</a> for converting SPARQL query results into Pandas dataframes.</p>
+</blockquote>
+
+<h2 id="using-pandas-to-explore-data-sparql">Using Pandas to explore data SPARQL</h2>
+
+<p><a href="http://pandas.pydata.org/">Pandas</a> is a Python based power tool for munging and analyzing data. While working with data from SPARQL endpoints, you may prefer to explore and analyze it with pandas given its full feature set, strong documentation and large community of users.</p>
+
+<p>The code below is an example of issuing a query to the <a href="http://query.wikidata.org">Wikidata SPARQL endpoint</a> and loading the data into a pandas dataframe and running basic operations on the returned data.</p>
+
+<p>This is a modified version of <a href="https://github.com/SuLab/sparql_to_pandas">code from Su Labs</a>. Here we remove the types returned by the SPARQL endpoint since they add noise and we will prefer to handle datatypes with Pandas.</p>
+
+<p>{% notebook sparql_dataframe.ipynb %}</p>
+
+<p>With a few lines of code, we can connect data stored in SPARQL endpoints with pandas, the powerful Python data munging and analysis library.</p>
+
+<p>See the <a href="https://github.com/SuLab/sparql_to_pandas/blob/master/SPARQL_pandas.ipynb">Su Labs tutorial</a> for more examples.</p>
+
+<p>You can also <a href="https://github.com/lawlesst/lawlesst.github.com/blob/pelican/content/jupyter/sparql_dataframe.ipynb">download the examples</a> from this post as a <a href="https://github.com/lawlesst/lawlesst.github.com/blob/pelican/content/jupyter/sparql_dataframe.ipynb">Jupyter notebook</a>.</p>
+
+  </div>
+</article>
+
+    </main>
+
+    <footer class="site-footer">
+      <span><a href="/about.html">Ted Lawless</a>, 2026.</span>
+      <span class="last-updated">Last updated: 2026-12-17 20:49.</span>
+    </footer>
+  </div>
+
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" hidden>↑ top</button>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("back-to-top");
+      if (!btn) return;
+      function toggle() {
+        btn.hidden = window.scrollY <= 300;
+      }
+      window.addEventListener("scroll", toggle, { passive: true });
+      toggle();
+      btn.addEventListener("click", function () {
+        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      });
+    })();
+  </script>
+  
+</body>
+
+</html>

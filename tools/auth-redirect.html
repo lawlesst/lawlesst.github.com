@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auth Redirect Helper</title>
+  
+  <link rel="alternate" type="application/rss+xml" title="Ted Lawless" href="/feed.rss">
+  <link rel="stylesheet" href="/static/styles.css">
+  
+</head><body>
+  <div class="container">
+    <header class="site-header">
+      <a class="site-title" href="/">Ted Lawless</a>
+      <nav aria-label="Primary">
+        <a href="/">home</a>
+        <a href="/about.html">about</a>
+        <a href="/notebook.html">notebook</a>
+        <a class="rss-link" href="/feed.rss" aria-label="RSS feed">
+          <svg class="rss-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="currentColor">
+            <circle cx="3" cy="13" r="1.75"/>
+            <path d="M2 7.5a6.5 6.5 0 0 1 6.5 6.5h2A8.5 8.5 0 0 0 2 5.5v2zm0-4A10.5 10.5 0 0 1 12.5 14h2A12.5 12.5 0 0 0 2 1.5v2z"/>
+          </svg>
+          <span>rss</span>
+        </a>
+      </nav>
+    </header>
+
+    <main>
+      
+
+<h2>Auth Redirect Helper</h2>
+<div id="page-contents">
+    <h3>Your authentication code</h3>
+    <code id="params"></code>
+    <h5>What is this?</h5>
+    <p>Just a little helper to assist with getting an authentication redirect code from Spotify.</p>
+    <p>To complete the authentication workflow, run:</p>
+    <code>
+        python authorization.py refresh-token --code <span id="code-arg"></span>
+    </code>
+</div>
+
+
+    </main>
+
+    <footer class="site-footer">
+      <span><a href="/about.html">Ted Lawless</a>, 2026.</span>
+      <span class="last-updated">Last updated: 2026-12-17 20:49.</span>
+    </footer>
+  </div>
+
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" hidden>↑ top</button>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("back-to-top");
+      if (!btn) return;
+      function toggle() {
+        btn.hidden = window.scrollY <= 300;
+      }
+      window.addEventListener("scroll", toggle, { passive: true });
+      toggle();
+      btn.addEventListener("click", function () {
+        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      });
+    })();
+  </script>
+  
+<script>
+    const queryString = window.location.search;
+    const urlParams = new URLSearchParams(queryString);
+    const code = urlParams.get("code");
+    document.getElementById("params").textContent = code
+    document.getElementById("code-arg").textContent = code
+</script>
+
+
+</body>
+
+</html>

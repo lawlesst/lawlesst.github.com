@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About
+</title>
+  
+  <link rel="alternate" type="application/rss+xml" title="Ted Lawless" href="/feed.rss">
+  <link rel="stylesheet" href="/static/styles.css">
+  
+</head><body>
+  <div class="container">
+    <header class="site-header">
+      <a class="site-title" href="/">Ted Lawless</a>
+      <nav aria-label="Primary">
+        <a href="/">home</a>
+        <a aria-current="page" href="/about.html">about</a>
+        <a href="/notebook.html">notebook</a>
+        <a class="rss-link" href="/feed.rss" aria-label="RSS feed">
+          <svg class="rss-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="currentColor">
+            <circle cx="3" cy="13" r="1.75"/>
+            <path d="M2 7.5a6.5 6.5 0 0 1 6.5 6.5h2A8.5 8.5 0 0 0 2 5.5v2zm0-4A10.5 10.5 0 0 1 12.5 14h2A12.5 12.5 0 0 0 2 1.5v2z"/>
+          </svg>
+          <span>rss</span>
+        </a>
+      </nav>
+    </header>
+
+    <main>
+      
+
+<h1>About
+</h1>
+<div id="page-contents">
+  <p>This is the personal site of <a href="https://www.linkedin.com/in/ted-lawless-bb30b65">Ted Lawless</a>. I've been posting notes and projects here since 2012. </p>
+
+<p>Please feel free to contact me via <a
+      href="mailto:lawlesst+blog@gmail.com">email</a>, <a href="https://github.com/lawlesst">Github</a>, or
+    <a href="https://www.linkedin.com/in/ted-lawless-bb30b65/">LinkedIn</a> about anything you see here.</p>
+
+<h2>See also</h2>
+
+<ul>
+<li><a href="./notebook.html">notebook posts</a> from 2012 to present</li>
+<li><a href="./presentations.html">a list of presentations</a> given</li>
+<li><a href="./projects.html">projects</a> that I have been involved with</li>
+</ul>
+
+<h2>Some technical details</h2>
+
+<p>This site is hosted via <a href="https://pages.github.com/">Github pages</a>. The site layout uses custom CSS. The HTML is generated with <a href="https://github.com/Frozen-Flask/Frozen-Flask">Frozen Flask</a> via <a href="https://jinja.palletsprojects.com/en/3.1.x/">Jinja templates</a> and <a href="https://www.markdownguide.org/">Markdown</a> files.</p>
+
+<p>No cookies are used to track usage on this site via Google Analytics or any other website tracking software. </p>
+
+</div>
+
+
+    </main>
+
+    <footer class="site-footer">
+      <span><a href="/about.html">Ted Lawless</a>, 2026.</span>
+      <span class="last-updated">Last updated: 2026-12-17 20:49.</span>
+    </footer>
+  </div>
+
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" hidden>↑ top</button>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("back-to-top");
+      if (!btn) return;
+      function toggle() {
+        btn.hidden = window.scrollY <= 300;
+      }
+      window.addEventListener("scroll", toggle, { passive: true });
+      toggle();
+      btn.addEventListener("click", function () {
+        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      });
+    })();
+  </script>
+  
+</body>
+
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Automatically extracting keyphrases from text</title>
+  
+  <link rel="alternate" type="application/rss+xml" title="Ted Lawless" href="/feed.rss">
+  <link rel="stylesheet" href="/static/styles.css">
+  
+</head><body>
+  <div class="container">
+    <header class="site-header">
+      <a class="site-title" href="/">Ted Lawless</a>
+      <nav aria-label="Primary">
+        <a href="/">home</a>
+        <a href="/about.html">about</a>
+        <a aria-current="page" href="/notebook.html">notebook</a>
+        <a class="rss-link" href="/feed.rss" aria-label="RSS feed">
+          <svg class="rss-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="currentColor">
+            <circle cx="3" cy="13" r="1.75"/>
+            <path d="M2 7.5a6.5 6.5 0 0 1 6.5 6.5h2A8.5 8.5 0 0 0 2 5.5v2zm0-4A10.5 10.5 0 0 1 12.5 14h2A12.5 12.5 0 0 0 2 1.5v2z"/>
+          </svg>
+          <span>rss</span>
+        </a>
+      </nav>
+    </header>
+
+    <main>
+      
+<article class="post">
+  <header class="post-header">
+    <h1 class="title">Automatically extracting keyphrases from text</h1>
+    <time class="post-date" datetime="2021-07-19">2021-07-19</time>
+    
+    <div class="post-tags">
+      
+      <a class="tag-chip" href="/notebook.html?tag=code">code</a>
+      
+      <a class="tag-chip" href="/notebook.html?tag=data">data</a>
+      
+    </div>
+    
+  </header>
+  <div id="post-contents">
+    
+    <p>I've <a href="https://constellate.org/docs/what-is-a-constellate-keyphrase">posted an explainer/guide</a> to how we are automatically extracting keyphrases for <a href="https://constellate.org">Constellate</a>, a new text analytics service from JSTOR and Portico.</p>
+
+<p>We are defining keyphrases as up to three word phrases that are key, or important, to the overall subject matter of the document. Keyphrase is often used interchangeably with keywords, but we are opting to use the former since it's more descriptive. We did a fair amount of reading to grasp prior art in this area, extracting keyphrases is a long standing research topic in information retrieval and natural language processing, and ended up developing a custom solution based on term frequency in the Constellate corpus. If you are interested in this work generally, and not just the Constellate implementation, Burton DeWilde has published an excellent primer on <a href="https://bdewilde.github.io/blog/2014/09/23/intro-to-automatic-keyphrase-extraction/">automated keyphrase extraction</a>.</p>
+
+<p>More information about <a href="https://constellate.org/docs/about">Constellate can be found here</a>.</p>
+
+<p><em>Disclaimer: this is a work-related post. I don't intend to speak for my employer, <a href="https://ithaka.org/">Ithaka</a>. Any opinions expressed are my own.</em></p>
+
+  </div>
+</article>
+
+    </main>
+
+    <footer class="site-footer">
+      <span><a href="/about.html">Ted Lawless</a>, 2026.</span>
+      <span class="last-updated">Last updated: 2026-12-17 20:49.</span>
+    </footer>
+  </div>
+
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" hidden>↑ top</button>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("back-to-top");
+      if (!btn) return;
+      function toggle() {
+        btn.hidden = window.scrollY <= 300;
+      }
+      window.addEventListener("scroll", toggle, { passive: true });
+      toggle();
+      btn.addEventListener("click", function () {
+        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      });
+    })();
+  </script>
+  
+</body>
+
+</html>

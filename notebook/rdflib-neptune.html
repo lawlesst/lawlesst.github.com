@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connecting Python&#39;s RDFLib to AWS Neptune</title>
+  
+  <link rel="alternate" type="application/rss+xml" title="Ted Lawless" href="/feed.rss">
+  <link rel="stylesheet" href="/static/styles.css">
+  
+</head><body>
+  <div class="container">
+    <header class="site-header">
+      <a class="site-title" href="/">Ted Lawless</a>
+      <nav aria-label="Primary">
+        <a href="/">home</a>
+        <a href="/about.html">about</a>
+        <a aria-current="page" href="/notebook.html">notebook</a>
+        <a class="rss-link" href="/feed.rss" aria-label="RSS feed">
+          <svg class="rss-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="currentColor">
+            <circle cx="3" cy="13" r="1.75"/>
+            <path d="M2 7.5a6.5 6.5 0 0 1 6.5 6.5h2A8.5 8.5 0 0 0 2 5.5v2zm0-4A10.5 10.5 0 0 1 12.5 14h2A12.5 12.5 0 0 0 2 1.5v2z"/>
+          </svg>
+          <span>rss</span>
+        </a>
+      </nav>
+    </header>
+
+    <main>
+      
+<article class="post">
+  <header class="post-header">
+    <h1 class="title">Connecting Python&#39;s RDFLib to AWS Neptune</h1>
+    <time class="post-date" datetime="2019-03-15">2019-03-15</time>
+    
+    <div class="post-tags">
+      
+      <a class="tag-chip" href="/notebook.html?tag=code">code</a>
+      
+      <a class="tag-chip" href="/notebook.html?tag=rdf">rdf</a>
+      
+    </div>
+    
+  </header>
+  <div id="post-contents">
+    
+    <p>I've <a href="http://lawlesst.github.io/notebook/rdflib-stardog.html">written previously</a> about using <a href="https://github.com/RDFLib/rdflib">Python's RDFLib</a> to connect to various triple stores. For a current project, I'm using <a href="https://aws.amazon.com/neptune/">Amazon Neptune</a> as a triple store and the RDFLib <a href="https://rdflib.readthedocs.io/en/latest/apidocs/rdflib.plugins.stores.html#rdflib.plugins.stores.sparqlstore.SPARQLUpdateStore">SPARQLStore</a> implemenation did not work out of the box. I thought I would share my solution.</p>
+
+<h3 id="the-problem">The problem</h3>
+
+<p>Neptune returns ntriples by default and RDFLib, by default in version 4.2.2, is expecting CONSTRUCT queries to return RDF/XML. The solution is to override RDFLib's SPARQLStore to explictly request RDF/XML from Neptune via HTTP content negotiation.</p>
+
+<p>Once this is in place, you can query and update Neptune via SPARQL with RDFLib the same way that you would other triple stores.</p>
+
+<h3 id="code">Code</h3>
+
+<p>If you are interested in working with Neptune using RDFLib, here's a "NeptuneStore" and "NeptuneUpdateStore" implementation that you can use.</p>
+
+<script src="https://gist.github.com/lawlesst/091e0f4b0103320cfffa55dbe1757fb6.js"></script>
+
+  </div>
+</article>
+
+    </main>
+
+    <footer class="site-footer">
+      <span><a href="/about.html">Ted Lawless</a>, 2026.</span>
+      <span class="last-updated">Last updated: 2026-12-17 20:49.</span>
+    </footer>
+  </div>
+
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" hidden>↑ top</button>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("back-to-top");
+      if (!btn) return;
+      function toggle() {
+        btn.hidden = window.scrollY <= 300;
+      }
+      window.addEventListener("scroll", toggle, { passive: true });
+      toggle();
+      btn.addEventListener("click", function () {
+        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      });
+    })();
+  </script>
+  
+</body>
+
+</html>
