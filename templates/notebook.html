@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section id="recent-posts">
+  <h1>Notebook</h1>
+  {% if all_tags %}
+  <div class="tag-filter" aria-label="Filter posts by tag">
+    <button type="button" class="tag-pill is-active" data-tag="">all</button>
+    {% for tag in all_tags %}
+    <button type="button" class="tag-pill" data-tag="{{ tag }}">{{ tag }}</button>
+    {% endfor %}
+  </div>
+  <p id="tag-description" class="tag-description" hidden></p>
+  {% endif %}
+  {% for year_group in grouped_posts %}
+  <div class="group-year">
+    <h2>{{ year_group.year }}</h2>
+    <ul class="post-list">
+      {% for post in year_group.posts %}
+      <li data-tags="{{ post.tags|join(',') }}">
+        <time datetime="{{ post.date_obj.strftime('%Y-%m-%d') }}">{{ post.date_obj.strftime('%Y-%m-%d') }}</time>
+        <div class="note-entry">
+          <a href="{{ url_for('post', slug=post.slug) }}">{{ post.title }}</a>
+          {% if post.tags %}
+          <span class="note-tags">
+            {% for tag in post.tags %}
+            <a href="{{ url_for('notebook') }}?tag={{ tag }}" class="tag-chip" data-tag="{{ tag }}">{{ tag }}</a>
+            {% endfor %}
+          </span>
+          {% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endfor %}
+</section>
+{% endblock %}
+
+{% block script %}
+{% if all_tags %}
+<script>
+  (function () {
+    var buttons = document.querySelectorAll(".tag-pill");
+    var items = document.querySelectorAll(".post-list li");
+    var chips = document.querySelectorAll(".note-tags .tag-chip");
+    var years = document.querySelectorAll(".group-year");
+    var descEl = document.getElementById("tag-description");
+    var tagDescriptions = {{ tag_descriptions|tojson }};
+
+    function applyTag(tag, updateUrl) {
+      buttons.forEach(function (btn) {
+        btn.classList.toggle("is-active", btn.dataset.tag === tag);
+      });
+      if (descEl) {
+        var desc = tag && tagDescriptions[tag];
+        descEl.textContent = desc || "";
+        descEl.hidden = !desc;
+      }
+      items.forEach(function (li) {
+        var tags = li.dataset.tags ? li.dataset.tags.split(",") : [];
+        li.style.display = !tag || tags.indexOf(tag) !== -1 ? "" : "none";
+      });
+      years.forEach(function (yearEl) {
+        var hasVisible = Array.prototype.some.call(
+          yearEl.querySelectorAll(".post-list li"),
+          function (li) { return li.style.display !== "none"; }
+        );
+        yearEl.style.display = hasVisible ? "" : "none";
+      });
+      if (updateUrl) {
+        var url = new URL(window.location.href);
+        if (tag) {
+          url.searchParams.set("tag", tag);
+        } else {
+          url.searchParams.delete("tag");
+        }
+        window.history.replaceState({}, "", url.toString());
+      }
+    }
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        applyTag(btn.dataset.tag, true);
+      });
+    });
+
+    chips.forEach(function (chip) {
+      chip.addEventListener("click", function (e) {
+        e.preventDefault();
+        applyTag(chip.dataset.tag, true);
+      });
+    });
+
+    var initialTag = new URLSearchParams(window.location.search).get("tag") || "";
+    if (initialTag) {
+      applyTag(initialTag, false);
+    }
+  })();
+</script>
+{% endif %}
+{% endblock %}
